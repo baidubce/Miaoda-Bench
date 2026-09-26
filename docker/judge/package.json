@@ -1,0 +1,8 @@
+{
+  "name": "code-arena-judge-tools",
+  "private": true,
+  "dependencies": {
+    "@openai/codex": "0.142.5",
+    "@playwright/cli": "0.1.15"
+  }
+}

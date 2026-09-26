@@ -1,0 +1,353 @@
+{
+  "version": "robust_precision",
+  "description": "Two-stage monotone aesthetic filter with a 47-check consensus path.",
+  "default_strategy": "robust_precision",
+  "schema": "prompt_template_v4_6.md",
+  "logic": "pred_beauty = (total_good_vote >= 46 OR (stable_base AND total_good_vote >= 17)) AND dimension_gate AND cross_page_consistency >= 3 AND visual_strengths >= 4",
+  "semantics": {
+    "negative_checks": "Only exist=0 becomes a good-direction feature.",
+    "positive_checks": "Only exist=1 becomes a good-direction feature.",
+    "monotonicity": "Adding good-direction evidence cannot turn a positive prediction negative."
+  },
+  "expected_checks": [
+    "layout_no_focal_point",
+    "layout_first_screen_core_content_missing",
+    "layout_information_overload",
+    "layout_viewport_adaptation_fails",
+    "density_content_void",
+    "density_core_message_unclear",
+    "density_key_content_inaccessible",
+    "density_substance_too_thin",
+    "density_value_proof_missing",
+    "color_no_system",
+    "color_dirty_or_chaotic",
+    "color_context_mismatch",
+    "color_contrast_readability_fails",
+    "typo_hierarchy_flat",
+    "typo_decision_info_not_emphasized",
+    "typo_typeface_quality_poor",
+    "typo_paragraph_composition_poor",
+    "craft_broken_or_placeholder_assets",
+    "craft_spacing_alignment_sloppy",
+    "craft_component_style_inconsistent",
+    "craft_visual_detail_overdone_or_cheap",
+    "craft_media_quality_poor",
+    "express_generic_template_pattern",
+    "express_polished_template_without_identity",
+    "express_visual_semantics_weak",
+    "express_visual_style_not_earned_by_content",
+    "express_brand_system_absent",
+    "brand_system_superficial",
+    "express_no_design_intent",
+    "content_design_mismatch",
+    "award_style_surface_only",
+    "consistency_pc_mobile_different_model",
+    "inner_page_quality_collapses",
+    "consistency_component_style_breaks",
+    "quality_global_cheap_feel",
+    "quality_inconsistent_finish_bar",
+    "pos_has_high_quality_visual",
+    "pos_typography_has_craft",
+    "pos_color_palette_deliberate",
+    "pos_distinctive_brand_aesthetic",
+    "pos_ownable_brand_system",
+    "pos_visual_concept_serves_content",
+    "pos_premium_visual_finish",
+    "pos_coherent_art_direction",
+    "pos_complete_brand_visual_system",
+    "pos_content_backed_visual_concept",
+    "pos_award_grade_execution_across_views"
+  ],
+  "fast_clauses": [
+    {
+      "id": "R_C04",
+      "all_of": [
+        "good__not_density_core_message_unclear",
+        "good__not_color_contrast_readability_fails",
+        "good__not_typo_paragraph_composition_poor",
+        "good__not_quality_global_cheap_feel",
+        "good__pos_has_high_quality_visual",
+        "good__pos_color_palette_deliberate"
+      ]
+    },
+    {
+      "id": "R_C05",
+      "all_of": [
+        "good__not_layout_first_screen_core_content_missing",
+        "good__not_density_core_message_unclear",
+        "good__not_color_contrast_readability_fails",
+        "good__not_typo_paragraph_composition_poor",
+        "good__not_craft_broken_or_placeholder_assets",
+        "good__pos_has_high_quality_visual",
+        "good__pos_color_palette_deliberate"
+      ]
+    },
+    {
+      "id": "R_C07",
+      "all_of": [
+        "good__not_layout_no_focal_point",
+        "good__not_density_core_message_unclear",
+        "good__not_color_contrast_readability_fails",
+        "good__not_typo_paragraph_composition_poor",
+        "good__not_craft_spacing_alignment_sloppy",
+        "good__not_content_design_mismatch",
+        "good__not_quality_global_cheap_feel",
+        "good__pos_has_high_quality_visual"
+      ]
+    },
+    {
+      "id": "R_C08",
+      "all_of": [
+        "good__not_layout_no_focal_point",
+        "good__not_layout_first_screen_core_content_missing",
+        "good__not_density_core_message_unclear",
+        "good__not_color_contrast_readability_fails",
+        "good__not_typo_paragraph_composition_poor",
+        "good__not_craft_broken_or_placeholder_assets",
+        "good__not_craft_spacing_alignment_sloppy",
+        "good__not_content_design_mismatch",
+        "good__pos_has_high_quality_visual"
+      ]
+    }
+  ],
+  "slow_clauses": [
+    {
+      "id": "F_S01",
+      "all_of": [
+        "good__not_layout_viewport_adaptation_fails",
+        "good__pos_content_backed_visual_concept"
+      ]
+    },
+    {
+      "id": "F_S02",
+      "all_of": [
+        "good__pos_coherent_art_direction",
+        "good__pos_content_backed_visual_concept"
+      ]
+    },
+    {
+      "id": "F_S03",
+      "all_of": [
+        "good__not_layout_viewport_adaptation_fails",
+        "good__not_density_value_proof_missing",
+        "good__not_brand_system_superficial"
+      ]
+    },
+    {
+      "id": "F_S05",
+      "all_of": [
+        "good__not_layout_viewport_adaptation_fails",
+        "good__not_density_value_proof_missing",
+        "good__not_express_polished_template_without_identity",
+        "good__not_inner_page_quality_collapses"
+      ]
+    },
+    {
+      "id": "F_S06",
+      "all_of": [
+        "good__not_layout_viewport_adaptation_fails",
+        "good__not_density_value_proof_missing",
+        "good__not_express_generic_template_pattern",
+        "good__pos_visual_concept_serves_content"
+      ]
+    }
+  ],
+  "rescue_fast_clauses": [
+    {
+      "id": "R_C01",
+      "all_of": [
+        "good__not_layout_no_focal_point",
+        "good__not_density_core_message_unclear",
+        "good__not_color_contrast_readability_fails",
+        "good__not_typo_paragraph_composition_poor",
+        "good__not_quality_global_cheap_feel",
+        "good__pos_typography_has_craft"
+      ]
+    },
+    {
+      "id": "R_C02",
+      "all_of": [
+        "good__not_layout_no_focal_point",
+        "good__not_typo_decision_info_not_emphasized",
+        "good__not_typo_paragraph_composition_poor",
+        "good__not_craft_broken_or_placeholder_assets",
+        "good__pos_has_high_quality_visual",
+        "good__pos_typography_has_craft"
+      ]
+    },
+    {
+      "id": "R_C03",
+      "all_of": [
+        "good__not_layout_no_focal_point",
+        "good__not_typo_decision_info_not_emphasized",
+        "good__not_typo_paragraph_composition_poor",
+        "good__not_quality_global_cheap_feel",
+        "good__pos_has_high_quality_visual",
+        "good__pos_typography_has_craft"
+      ]
+    },
+    {
+      "id": "R_C06",
+      "all_of": [
+        "good__not_layout_first_screen_core_content_missing",
+        "good__not_density_core_message_unclear",
+        "good__not_color_contrast_readability_fails",
+        "good__not_typo_paragraph_composition_poor",
+        "good__not_craft_visual_detail_overdone_or_cheap",
+        "good__pos_typography_has_craft",
+        "good__pos_color_palette_deliberate"
+      ]
+    }
+  ],
+  "rescue_slow_clauses": [
+    {
+      "id": "F_S04",
+      "all_of": [
+        "good__not_density_value_proof_missing",
+        "good__pos_visual_concept_serves_content",
+        "good__pos_coherent_art_direction"
+      ]
+    }
+  ],
+  "dimensions": {
+    "layout_hierarchy": [
+      "layout_no_focal_point",
+      "layout_first_screen_core_content_missing",
+      "layout_information_overload",
+      "layout_viewport_adaptation_fails"
+    ],
+    "content_quality": [
+      "density_content_void",
+      "density_core_message_unclear",
+      "density_key_content_inaccessible",
+      "density_substance_too_thin",
+      "density_value_proof_missing"
+    ],
+    "color_quality": [
+      "color_no_system",
+      "color_dirty_or_chaotic",
+      "color_context_mismatch",
+      "color_contrast_readability_fails"
+    ],
+    "typography_craft": [
+      "typo_hierarchy_flat",
+      "typo_decision_info_not_emphasized",
+      "typo_typeface_quality_poor",
+      "typo_paragraph_composition_poor"
+    ],
+    "craftsmanship_finish": [
+      "craft_broken_or_placeholder_assets",
+      "craft_spacing_alignment_sloppy",
+      "craft_component_style_inconsistent",
+      "craft_visual_detail_overdone_or_cheap",
+      "craft_media_quality_poor"
+    ],
+    "expressive_aesthetics": [
+      "express_generic_template_pattern",
+      "express_polished_template_without_identity",
+      "express_visual_semantics_weak",
+      "express_visual_style_not_earned_by_content",
+      "express_brand_system_absent",
+      "brand_system_superficial",
+      "express_no_design_intent",
+      "content_design_mismatch",
+      "award_style_surface_only"
+    ],
+    "cross_page_consistency": [
+      "consistency_pc_mobile_different_model",
+      "inner_page_quality_collapses",
+      "consistency_component_style_breaks"
+    ],
+    "global_aesthetic_quality": [
+      "quality_global_cheap_feel",
+      "quality_inconsistent_finish_bar"
+    ],
+    "visual_strengths": [
+      "pos_has_high_quality_visual",
+      "pos_typography_has_craft",
+      "pos_color_palette_deliberate",
+      "pos_distinctive_brand_aesthetic",
+      "pos_ownable_brand_system",
+      "pos_visual_concept_serves_content",
+      "pos_premium_visual_finish",
+      "pos_coherent_art_direction",
+      "pos_complete_brand_visual_system",
+      "pos_content_backed_visual_concept",
+      "pos_award_grade_execution_across_views"
+    ]
+  },
+  "aggregate_semantics": "Each dimension good_vote is the number of normalized good-direction checks in that dimension. good_mean equals good_vote divided by dimension size.",
+  "vote_fusion_strategies": {
+    "robust_precision": {
+      "logic": "(total_good_vote >= high OR (stable_base AND total_good_vote >= low)) AND dimension_gate AND cross_page_consistency >= 3 AND visual_strengths >= 4",
+      "total_good_vote_low": 17,
+      "total_good_vote_high": 46,
+      "total_check_count": 47,
+      "dimension_gate": {
+        "logic": "layout_hierarchy >= 3 AND craftsmanship_finish >= 4 AND cross_page_consistency >= 3 AND visual_strengths >= 4 AND (layout_hierarchy >= 4 OR craftsmanship_finish >= 5 OR global_aesthetic_quality >= 2)",
+        "dimension_order": [
+          "layout_hierarchy",
+          "content_quality",
+          "color_quality",
+          "typography_craft",
+          "craftsmanship_finish",
+          "expressive_aesthetics",
+          "cross_page_consistency",
+          "global_aesthetic_quality",
+          "visual_strengths"
+        ],
+        "aggregate_vote_clauses": {
+          "D01": [4, 0, 0, 0, 4, 0, 3, 0, 4],
+          "D02": [3, 0, 0, 0, 5, 0, 3, 0, 4],
+          "D03": [3, 0, 0, 0, 4, 0, 3, 2, 4]
+        }
+      }
+    }
+  },
+  "aggregate_strategies": {
+    "precision": {
+      "logic": "stable_base AND aggregate_DNF",
+      "dimension_order": [
+        "layout_hierarchy",
+        "content_quality",
+        "color_quality",
+        "typography_craft",
+        "craftsmanship_finish",
+        "expressive_aesthetics",
+        "cross_page_consistency",
+        "global_aesthetic_quality",
+        "visual_strengths"
+      ],
+      "aggregate_vote_clauses": {
+        "P01": [3, 4, 4, 4, 5, 9, 2, 0, 9],
+        "P02": [4, 5, 4, 4, 5, 6, 3, 2, 3],
+        "P03": [4, 5, 4, 4, 5, 7, 2, 2, 4],
+        "P04": [4, 5, 4, 4, 4, 7, 3, 2, 6],
+        "P05": [4, 3, 4, 4, 5, 9, 2, 1, 9],
+        "P06": [4, 4, 4, 4, 5, 9, 3, 2, 7],
+        "P07": [3, 5, 4, 4, 4, 9, 3, 2, 9],
+        "P08": [4, 4, 4, 4, 4, 9, 3, 2, 9],
+        "P09": [4, 5, 4, 3, 5, 9, 3, 2, 8]
+      }
+    },
+    "f1": {
+      "logic": "stable_base OR (full_base AND aggregate_DNF)",
+      "dimension_order": [
+        "layout_hierarchy",
+        "content_quality",
+        "color_quality",
+        "typography_craft",
+        "craftsmanship_finish",
+        "expressive_aesthetics",
+        "cross_page_consistency",
+        "global_aesthetic_quality",
+        "visual_strengths"
+      ],
+      "aggregate_vote_clauses": {
+        "F01": [4, 5, 4, 4, 4, 7, 3, 0, 2],
+        "F02": [3, 5, 3, 4, 5, 8, 3, 2, 3]
+      }
+    }
+  },
+  "output_semantics": "pred_beauty=1 means the selected strategy confirmed beauty. pred_beauty=0 means the selected strategy did not confirm beauty."
+}

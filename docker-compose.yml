@@ -1,0 +1,23 @@
+services:
+  bench-image:
+    image: ${CODE_ARENA_BENCH_IMAGE:-code-arena-bench:local}
+    platform: linux/amd64
+    build:
+      context: .
+      target: bench
+      args:
+        SOURCE_COMMIT: ${SOURCE_COMMIT:-0000000000000000000000000000000000000000}
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org}
+    command: ["help"]
+
+  judge-image:
+    image: ${CODE_ARENA_JUDGE_IMAGE:-code-arena-judge:local}
+    platform: linux/amd64
+    build:
+      context: .
+      target: judge
+      args:
+        JUDGE_RUNTIME_IMAGE: ${CODE_ARENA_JUDGE_RUNTIME_IMAGE:-code-arena-judge:0.4-codex-0.142.5}
+        SOURCE_COMMIT: ${SOURCE_COMMIT:-0000000000000000000000000000000000000000}
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org}
+    command: ["help"]

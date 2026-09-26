@@ -1,0 +1,51 @@
+{
+  "name": "code-arena-bench",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A focused, reproducible benchmark runner for coding agents",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "bin": {
+    "code-arena-bench": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "benchmark",
+    "templates",
+    "configs/judge",
+    "config.example.yaml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "bench": "tsx src/cli.ts",
+    "clean:dist": "node --eval \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean:dist && tsc -p tsconfig.build.json",
+    "benchmark:all": "bash scripts/run-all.sh",
+    "check": "npm run typecheck && npm test && npm run build",
+    "dev": "tsx --watch src/cli.ts",
+    "start": "node dist/cli.js",
+    "test": "vitest run",
+    "test:architecture": "vitest run tests/architecture.test.ts",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepack": "npm run check"
+  },
+  "dependencies": {
+    "picomatch": "4.0.5",
+    "safe-regex2": "5.1.1",
+    "sharp": "0.34.5",
+    "typescript": "5.9.3",
+    "yaml": "2.9.0",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "25.0.2",
+    "@types/picomatch": "^4.0.2",
+    "tsx": "4.23.12",
+    "vitest": "4.1.10"
+  }
+}

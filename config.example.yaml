@@ -1,0 +1,38 @@
+models:
+  rollout-example:
+    model_id: gpt-5.6-sol
+    endpoint: https://api.openai.com/v1
+    supports_image_input: true
+    credential_env: MODEL_API_KEY
+    reasoning_effort: high
+judges:
+  # Public OpenAI profiles with the shared judge behavior catalog.
+  usability.example:
+    model_id: gpt-5.5
+    endpoint: https://api.openai.com/v1
+    credential_env: JUDGE_API_KEY
+    # auto: xhigh when --judge-input supplies app_type: Game; otherwise high.
+    # Without --judge-input, auto resolves to high.
+    reasoning_effort: auto
+    model_catalog_json: configs/judge/model_catalog.json
+    reasoning_summary: detailed
+  aesthetic.example:
+    model_id: gpt-5.5
+    endpoint: https://api.openai.com/v1
+    credential_env: JUDGE_API_KEY
+    # auto: always high for aesthetic judging, including Game cases.
+    reasoning_effort: auto
+    model_catalog_json: configs/judge/model_catalog.json
+    reasoning_summary: detailed
+bench_image: code-arena-bench:local
+judge_image: code-arena-judge:local
+tool_endpoints:
+  web_search: https://api.tavily.com
+  generate_image: https://api.openai.com/v1
+  generate_image_model: gpt-image-2
+rollout:
+  concurrency: 3
+  npm_registry: https://registry.npmjs.org
+judge:
+  concurrency: 3
+  case_timeout_ms: 7200000

@@ -1,0 +1,10 @@
+**
+!docker/
+!docker/entrypoint.sh
+!docker/judge/
+!docker/judge/package.json
+!docker/judge/package-lock.json
+!docker/judge/system-packages.txt
+!docker/judge/packages.sha256
+!docker/judge/downloads/
+!docker/judge/downloads/*.deb

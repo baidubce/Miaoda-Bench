@@ -1,0 +1,30 @@
+FROM node:22.20.0-bookworm-slim@sha256:b21fe589dfbe5cc39365d0544b9be3f1f33f55f3c86c87a76ff65a02f8f5848e AS judge-runtime
+USER root
+COPY docker/judge/system-packages.txt /tmp/system-packages.txt
+COPY docker/judge/downloads/*.deb /tmp/judge-packages/
+COPY docker/judge/packages.sha256 /tmp/judge-packages/SHA256SUMS
+RUN --network=none cd /tmp/judge-packages && sha256sum -c SHA256SUMS \
+    && apt-get install -y --allow-downgrades --no-install-recommends \
+       $(find /tmp/judge-packages -name '*.deb' ! -name 'google-chrome*' | sort) \
+    && dpkg-deb -x /tmp/judge-packages/google-chrome-stable_142.0.7444.59-1_amd64.deb / \
+    && ln -s /opt/google/chrome/google-chrome /usr/local/bin/google-chrome \
+    && dpkg-query -W -f='${Package}=${Version}\n' > /tmp/installed-packages.txt \
+    && diff -u /tmp/system-packages.txt /tmp/installed-packages.txt \
+    && rm -rf /tmp/judge-packages /var/lib/apt/lists/* /tmp/*packages.txt
+ENV NODE_ENV=production PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+ENV PATH="/opt/code-arena-judge-tools/node_modules/.bin:${PATH}"
+ENV PLAYWRIGHT_MCP_BROWSER=chrome PLAYWRIGHT_MCP_SANDBOX=false
+COPY docker/judge/package.json docker/judge/package-lock.json /opt/code-arena-judge-tools/
+RUN npm ci --prefix /opt/code-arena-judge-tools --ignore-scripts --no-audit --no-fund \
+      --registry=https://registry.npmjs.org \
+    && printf 'export PATH=/opt/code-arena-judge-tools/node_modules/.bin:$PATH\n' > /etc/profile.d/code-arena-judge-tools.sh \
+    && useradd --uid 10001 --create-home --home-dir /home/bench bench \
+    && useradd --uid 10002 --no-create-home --home-dir /nonexistent app-runtime-user \
+    && useradd --uid 10003 --create-home --home-dir /home/evaluator evaluator \
+    && mkdir -p /work /output /app \
+    && chown -R bench:bench /work /output /home/bench
+COPY docker/entrypoint.sh /usr/local/bin/code-arena-entrypoint
+RUN chmod 0755 /usr/local/bin/code-arena-entrypoint
+WORKDIR /app
+ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/code-arena-entrypoint"]
+CMD ["help"]

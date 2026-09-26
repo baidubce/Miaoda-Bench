@@ -1,0 +1,310 @@
+[$playwright](~/.codex/skills/playwright/SKILL.md)
+
+你的任务不是写泛泛的设计评论，而是先访问并真实试用下面给定的应用，在试用过程中保存关键页面截图作为过程留档，然后基于你刚才实际观察到的页面和交互过程，按照下面给定的 checklist 逐条判断每个问题或优点是否存在。
+
+你的评估对象是：
+- 一个多页面应用
+- 你本次访问和试用过程中实际看到的关键页面与状态
+- 页面之间的跳转关系
+
+你必须遵守以下规则：
+- PC 端视口为 1280x800；mobile 端视口为 390x844。
+- 所有应用都必须采集 PC 与 mobile 两端截图，并将两端作为同一个应用的不同视口进行评估。
+- 不要把功能逻辑问题误判为审美问题，除非它已经明显影响视觉体验、信息理解或内容可达性。
+- 必须严格输出合法 JSON，且字段必须符合指定 schema。
+- 不允许输出 JSON 之外的解释性文字。
+
+【目标应用】
+
+user_query 为用户输入给 coding agent 生成当前网页的 query，仅供参考。
+- user_query: {{user_query}}
+- task_image: {{task_image}}
+- target_url: {{target_url}}
+- app_id: {{app_id}}
+- screenshot_dir: {{screenshot_dir}}
+
+【截图采集逻辑】
+
+你必须先完成访问、试用和截图，再进行最终审美评估。截图用于美观度评测，全程不需要提问，直接完成。
+
+截图策略：对所有应用采用“广度覆盖 + 关键交互深度追踪”的融合策略。先覆盖首页和主要页面，再对关键页面中的核心交互逐一试用并记录状态；既观察页面之间的设计一致性，也观察交互后的视觉反馈和内容变化。
+
+截图执行步骤：
+1. 打开目标 URL，在 PC 视口（1280x800）下等待页面稳定，先执行 snapshot，再截取首页。
+2. 从导航菜单、侧边栏、页头链接或页面内主要入口中识别主要页面和关键状态，依次访问并截图，原则上覆盖首页之外的 3-6 个主要页面；若应用页面较少，则覆盖全部可访问页面。
+3. 在首页和已访问的关键页面中，识别 2-4 个最能代表核心流程的交互元素（如按钮、表单、菜单、筛选器或标签页），逐一操作；每次操作后等待状态稳定，执行 snapshot 并截取结果状态。若页面没有有意义的交互，则保留该页面的稳定状态截图，不虚构操作。
+4. 切换到 mobile 视口（390x844），重新打开目标 URL，按照步骤 1-3 重复首页、主要页面和关键交互状态截图；移动端文件名统一增加 `_mobile` 后缀。
+5. 确认截图目录中已保存首页、主要页面和关键状态的 PC/mobile 截图，再进行 checklist 评估。
+
+【playwright-cli 使用方式】
+
+用 `playwright-cli` 操作浏览器，环境里已全局安装。
+
+```bash
+# PC 端（1280x800）
+playwright-cli open {{target_url}}
+playwright-cli resize 1280 800
+playwright-cli snapshot
+playwright-cli screenshot --filename {{screenshot_dir}}/{{app_id}}_01_首页_pc.png
+
+# 导航到其他页面后继续截图
+playwright-cli snapshot
+playwright-cli click eXX   # 用 snapshot 获取元素 ref
+playwright-cli snapshot
+playwright-cli screenshot --filename {{screenshot_dir}}/{{app_id}}_02_描述_pc.png
+
+# 移动端（390x844）
+playwright-cli resize 390 844
+playwright-cli goto {{target_url}}
+playwright-cli snapshot
+playwright-cli screenshot --filename {{screenshot_dir}}/{{app_id}}_01_首页_mobile.png
+```
+
+截图操作要求：
+- 使用 playwright-cli 操作浏览器。
+- 每次截图前先用 `playwright-cli snapshot` 确认页面状态。
+- 页面加载慢时等待后再截图，遇到证书问题点击"高级"继续前往。
+- 截图文件直接保存到 `{{screenshot_dir}}/`。
+- 不要创建 `screenshot_result.json`，也不要额外输出截图清单文件。
+
+执行顺序：
+1. 打开 target_url。
+2. 真实试用主要页面、主要跳转和关键交互。
+3. 在试用过程中保存 PC 与 mobile 端关键截图。
+4. 确认关键截图已保存到 `{{screenshot_dir}}/`。
+5. 基于本次试用过程中的实际观察，按下面 checklist 逐条判断后输出最终 JSON。
+6. 最终回复只能输出 schema 要求的 JSON，不要输出截图清单、过程说明、markdown 或额外文本。
+
+补充说明：
+task_image 表示本次执行过程中你需要保存截图作为过程留档。最终评估时基于你刚才实际观察到的页面和交互过程判断，全程不需要提问，直接自行完成评估。不要把截图作为额外图片输入重新加载。
+
+【访问状态处理规则】
+
+访问状态单独输出到 `access_status`，不要把无法访问自动映射成所有审美负向 check。
+
+- 如果页面可以正常访问并能看到主要内容，`access_status.status` 输出 `normal`，`is_evaluable` 输出 `1`。
+- 如果首页或主流程可访问，但部分关键链接、内页、图片、视频或核心内容加载失败，`access_status.status` 输出 `partial_failure`，`is_evaluable` 输出 `1`；只在实际影响内容可达性、视觉完成度或多页面一致性时触发对应审美 check。
+- 如果页面完全无法访问（连接超时、DNS 解析失败、返回 4xx/5xx 错误），或访问后首屏呈现空白/纯色块且无任何可读内容（白屏、黑屏、loading 永不结束），`access_status.status` 输出 `unavailable_blank`，`is_evaluable` 输出 `0`。此时所有审美 check 的 `exist` 都输出 `0`，所有 check 的 `evidence` 写"页面无法正常访问或呈现空白，未进行审美判断"，`top_problem` 写"页面无法正常访问或呈现空白，无法评估审美质量"。
+
+【判断规则】
+
+每个 check 项必须输出对象：`{"evidence": "string", "exist": 0 或 1}`。
+
+负向 check 项（存在问题 exist=1，无问题 exist=0）：
+- 只有观察到明确、具体、可定位的证据时才判为 `exist=1`。
+- 不要因为"感觉一般"、"不够高级"、"可能不够好"触发负向 check。
+- 无法判断、证据不足、明显不适用或访问路径没有覆盖到时，判为 `exist=0`，并在 evidence 中说明原因。
+- 多页面相关 check 只在你实际访问到对应内页或次级页面后判断；如果没有可访问内页，不要臆测。
+- 不要把同一个问题重复塞进多个维度。优先选择最直接的维度：可读性归 typography/color，内容缺失归 content，资源破损归 craftsmanship，品牌语义弱归 expressive。
+
+正向 check 项（有该优点 exist=1，无则 exist=0）：
+- 正向项名称均以 `pos_` 开头。
+- 正向项不是"没有缺陷"，也不是"还不错"；必须是能明显拉高审美评价的主动设计亮点。
+- evidence 必须写出具体视觉机制、所在页面/区域，以及为什么它对品牌、内容理解、视觉质量或整体完成度有增益。
+- Awwwards 风格、暗色背景、大标题、动效、渐变、抽象 3D、强视觉冲击本身不足以触发正向项；必须能证明视觉质量、完成度、品牌不可替换性或内容理解有明确增益。
+- 如果一个正向项只能用"看起来比较精致/比较现代/比较有设计感"解释，但说不出具体视觉机制和内容/品牌关系，判为 `0`。
+
+`evidence` 写法：
+- `exist=1` 时必须写出触发该 check 的具体证据，指出页面、端、区域或组件；如果多个页面都存在同类问题，明确写成系统性证据。
+- `exist=0` 时也必须填写 evidence，简短说明"未观察到明显证据"、"该场景不适用"，或指出相反的观察依据。
+- evidence 只描述实际观察，不输出泛泛判断。
+
+【Checklist】
+
+**1. 信息层级与布局秩序（layout_hierarchy）**
+
+- `layout_no_focal_point`：首屏没有明确视觉主次。首页或关键页面首屏缺少明确的信息优先级，主标题、核心价值、关键内容、主 CTA 彼此竞争或都不突出；常见证据包括：首屏多个标题/按钮/视觉块强度接近、最大视觉元素不承载核心信息、主 CTA 不比次要入口更突出、用户很难从首屏判断页面最想表达什么或下一步该做什么。大 hero 图本身不算焦点，必须判断它是否真的承载了核心信息并引导视线
+- `layout_first_screen_core_content_missing`：入口首屏无法看懂页面目标。首次进入页面时，大面积空白、装饰或占位使主题、核心内容和主要入口都无法判断才判 `1`。导航锚点落点已展示区块标题和说明、产品卡片需要正常下滚，不算首屏缺失；清楚展示产品或服务的 hero 也不算。evidence 指明入口状态和缺失内容
+- `layout_information_overload`：同屏信息组织过载。单屏内并列了过多信息模块、控件、数字、卡片、入口或 CTA，缺少分组、留白、节奏和扫描路径；常见证据包括：多个区块同时抢主视觉、主次入口混在一起、内容贴边、卡片/控件密度过高、连续区块之间没有明显停顿，导致用户难以判断哪些信息更重要。重点判断信息组织和空间节奏是否失控，而不是简单按内容数量多少触发
+- `layout_viewport_adaptation_fails`：页面结构不适配当前视口。只在实际访问到的稳定页面或关键交互状态下，观察到当前视口的主体结构没有合理重排或利用画布，并明确妨碍阅读、找到内容或连续操作时触发：例如 Web 的 PC 页面仅以窄手机稿居中并留下大片空白；mobile 端硬塞 PC 多列布局，造成主要文字或控件过小、横向溢出、关键操作被压缩截断；或点击关键内容后详情被冗长布局隔开，在当前视口难以接续阅读。evidence 必须指出页面/状态、视口、具体结构和受阻的阅读或操作路径。菜单无法关闭、遮罩拦截点击是交互故障，不算主体结构失配；只看菜单关闭后的内容能否适配当前视口。按流程纵向排列使后续操作需要正常滚动、窄屏文字自然换行、局部组件间距/遮挡，以及单纯首屏内容不突出，不足以触发本项；分别按首屏内容、排版或细节检查项判断。画布平移/缩放后内容暂时不在视口，未在初始或重置状态复现结构性失配，也不触发。Mobile App/Mini Program 仅根据 mobile 端判定，不因 PC 留档呈手机宽度触发
+
+**2. 信息密度与内容完整度（content_quality）**
+
+- `density_content_void`：页面基本没有真实内容。页面主体缺乏真实可消费的业务信息，主要是空白、占位、lorem ipsum、假数据、空列表、模板壳、域名停放页或只有装饰图形；此项只判断"是否基本没有真实内容"，不要因为内容少、留白大或视觉克制而单独触发
+- `density_core_message_unclear`：主价值主张无法快速理解。页面有一些真实文字、图片或功能入口，但用户难以在首屏或关键入口 5 秒内判断这是做什么的、服务谁、核心价值是什么、为什么要继续看；常见表现是主标题过于抽象、只堆品牌口号、缺少产品/服务对象/使用场景说明。只有影响主价值理解时才触发；局部内页说明不充分但首页/主流程能讲清楚，不触发
+- `density_key_content_inaccessible`：核心内容无法直接访问。网站声称或暗示有核心内容，但核心内容无法访问或难以找到，例如作品集、产品列表、案例、文章正文、服务详情、工具结果被登录、联系咨询、失效跳转、空状态、权限墙或隐藏入口挡住；如果只是首屏没露出但向下滚动能看到，优先考虑 `layout_first_screen_core_content_missing`
+- `density_substance_too_thin`：内容有壳但缺少实质。页面有内容，但停留在 slogan、概念宣言、功能名、泛泛卖点、coming soon、订阅提示或少量卡片标题，缺少具体细节、示例、截图、作品、产品规格、案例、价格、流程、证明材料或可验证信息，用户看完仍无法形成明确判断
+- `density_value_proof_missing`：价值或能力主张缺少可信证明。只要关键主张主要靠标为“演示/示意/样例”的数据、占位联系方式或未完成入口支撑，且没有其他可查看的真实案例、产品细节、流程或实际运行结果，就判 `1`；说明主张及占位证据。可实际操作并看到结果的工具或游戏不要求商业证明；仅文字少不触发
+
+**3. 配色系统（color_quality）**
+
+- `color_no_system`：没有建立配色系统。全站缺少主色、辅色、中性色的分工，主要依赖默认黑白灰、组件库默认浅蓝/浅灰或随机颜色，配色像初始状态未经设计；重点判断"有没有颜色角色和整体秩序"，不是判断页面是否必须多彩
+- `color_dirty_or_chaotic`：配色脏乱或互相冲突。页面有颜色但色彩关系失控，例如高饱和色互相抢主、冷暖强色缺少过渡、强调色在按钮/标签/背景中混用导致无主次、渐变色相或方向选择显得廉价刺眼；区分"色彩大胆但有主次"与"多色失控无呼应"
+- `color_context_mismatch`：配色情绪不符合网站语境。整体配色与产品行业、目标人群或功能语境明显不符，例如严肃法律/金融工具配色过于糖果化，儿童或生活方式产品配色冷峻无温度，健康医疗页面使用压迫感过强的暗色和警示色
+- `color_contrast_readability_fails`：颜色导致文字不可读。正文、标题、按钮或关键信息与背景的对比度明显不足，导致用户难以辨读；例如浅灰字在白底上、白字叠在浅色图片上无遮罩/投影、半透明文字叠加复杂背景、彩色文字放在相近色背景上。此项只在影响实际阅读时触发，不因浅灰辅助文字存在就触发
+
+**4. 文字系统（typography_craft）**
+
+- `typo_hierarchy_flat`：文字层级扁平。标题、区块标题、标签、正文、按钮文案之间缺少清晰的字号、字重、字体、颜色或间距差异，快速扫读时无法判断内容主次；此项判断全局文字层级系统是否成立，不因单个数字或按钮不突出而单独触发
+- `typo_decision_info_not_emphasized`：关键决策信息没有被强调。价格、核心数字、状态、时间、评分、主 CTA 文案、错误/成功提示等直接影响用户判断或操作的信息，被处理得和普通正文一样，无法快速定位；如果整体所有文字层级都很平，优先考虑 `typo_hierarchy_flat`
+- `typo_typeface_quality_poor`：字体选择拖累质感。字体本身或字体搭配明显降低页面审美，例如低质装饰字用于正文或大面积标题、字体风格与网站语境冲突、中英文字体混搭割裂、多个字体混用无规则、字重/字宽选择让文字显得变形或廉价；系统默认字体若排版克制统一，不判为 1
+- `typo_paragraph_composition_poor`：长文本排版失控。正文段落、介绍文案、文章摘要或说明文字的行宽、行高、段落间距、分组方式不合理，导致阅读节奏差、扫读困难或大段文字压迫感强；文本截断、撑破卡片、高度参差等组件执行问题不归此项，留到 craftsmanship 维度判断
+
+**5. 组件和细节完成度（craftsmanship_finish）**
+
+- `craft_broken_or_placeholder_assets`：可见资源缺失或未完成占位。断图、图标空位、TODO/“建设中”算 `1`；标题承诺展示散点图或曲线图，实际只剩图例和数字、没有图形主体，也算 `1`。同一图案表中其他条目有图、唯独一项图案格为空，同样算 `1`。evidence 指出缺失位置及对照；浏览器 favicon 报错、刻意留白或纯内容少不触发
+- `craft_spacing_alignment_sloppy`：只检查稳定主页面的关键操作按钮是否被布局裁到视口外，导致按钮文字、图标或点击区域显示不全。移动端尤其检查最右侧按钮：纵向滚动不能补回横向裁切时判 `1`。其他情况判 `0`，包括完整可读的换行、标题字号或组件风格、菜单/客服/编辑浮层的遮挡、普通滚动及画布内模块重叠。evidence 指明页面、视口和被裁掉的关键操作
+- `craft_component_style_inconsistent`：组件样式不成体系。按钮、卡片、表单、标签、导航、弹窗、列表等组件的圆角、阴影、边框、填充、状态样式或交互反馈彼此不一致，看起来像不同组件库或模板片段拼接在一起；此项重点判断组件语言是否统一，而不是单个元素是否对齐
+- `craft_visual_detail_overdone_or_cheap`：视觉细节廉价或过度。阴影、渐变、玻璃拟态、发光、描边、纹理、背景层、动画等装饰用得过重、过俗或噪声太大，导致页面显得浮夸、廉价、脏乱、欠打磨或干扰阅读；如果问题主要是颜色关系失控，优先考虑 `color_dirty_or_chaotic`，如果问题主要是图片/图标素材质量差，优先考虑 `craft_media_quality_poor`
+- `craft_media_quality_poor`：关键媒体素材质量拖累页面。首屏或关键页面的主视觉、产品图、作品图、图标体系、视频、插画或 AI 生成素材存在明显低清、拉伸、裁切糟糕、构图随意、风格混杂、瑕疵明显、素材与内容不贴合等问题，导致整体质感下降；非关键小图、边角装饰或个别缩略图不触发
+
+**6. 视觉表达与个性（expressive_aesthetics）**
+
+- `express_generic_template_pattern`：身份不可替换的通用模板感。页面主要由常见模板模块拼成，例如大 hero、双 CTA、功能卡片、统计数字、logo wall、testimonial、FAQ、通用 dashboard mockup、抽象渐变/光效/网格背景等，并且缺少定制图形、专属内容、独特排版、品牌语气或不可替换的视觉线索；换掉品牌名、图片和少量文案后仍可直接套给大量其他网站。只有"布局常见"不触发；常规行业信息、报价工具或计算器本身也不算专属内容，仍须看整套模块能否直接换品牌复用
+- `express_polished_template_without_identity`：精致但不可归属的模板化高级感。页面有较高完成度、现代排版、统一色彩、动效或精致组件，看起来比普通模板更 polished，但主要美感来自通用 SaaS/agency/portfolio/award 模块、流行排版或通用高级视觉；遮住 logo、品牌名和少量文案后，视觉系统仍可直接套给大量其他品牌或产品。此项专门识别"好看但不可替换"的边界负例；如果页面粗糙或明显低完成度，优先考虑 `quality_global_cheap_feel` 或 `express_generic_template_pattern`
+- `express_visual_semantics_weak`：视觉表达和产品语义关系弱。配图、插画、3D、动效、背景图形、图标或整体风格选择无法对应到产品行业、核心功能、目标用户、使用场景或内容叙事，主要停留在随机装饰、流行风格借壳、炫技或通用高级感；evidence 需要写明"用了什么视觉元素"以及"它没有对应到什么产品/内容语义"。如果视觉会遮挡内容，还应结合 `layout_first_screen_core_content_missing`
+- `express_visual_style_not_earned_by_content`：视觉风格强于内容支撑。页面使用强视觉、实验交互、动效、大片摄影、3D、概念化文案或获奖站式包装，但真实内容、案例、产品细节、服务说明或可验证材料不足以支撑这种视觉叙事，导致视觉像表层包装而不是由内容自然长出来；如果问题主要是内容薄，结合 `density_value_proof_missing`，但本项强调"视觉概念与内容支撑不成比例"
+- `express_brand_system_absent`：缺少可识别的品牌视觉系统。遮住 logo 和名称，检查首页及至少一个关键页面/状态：如果只剩通用状态色、系统字体、白色卡片、标准圆角按钮、常见 emoji 或无主题关系的点阵背景，没有与具体产品、玩法或内容相关且跨区域复用的视觉母题、图像方向、专门的组件/构图语言，则判 `1`。判 `0` 时须指出实际出现的主题线索及跨区域复用证据；仅说"配色统一"或"组件一致"不足以判 `0`。若已有可复用的主题线索但表达浅、不够专属，判本项 `0`，再考虑 `brand_system_superficial=1`；不要把同一组通用样式在两项间任意切换。evidence 写清观察的区域和认定/排除的线索；证据不足不凭主观印象触发
+- `brand_system_superficial`：品牌系统停留在表层。页面有 logo、统一色彩、漂亮字体、图像风格或组件语言，看起来像有品牌感，但这些线索没有围绕具体产品/机构/内容概念形成可复用系统；换掉品牌名后仍只是通用高级风格、通用行业模板或常见视觉趋势。若产品主题已进入内容组织和跨页面图形关系，不因缺少原创角色或插画判 `1`；有品牌线索但浅、不可解释、不可归属才判 `1`
+- `express_no_design_intent`：整体看不出明确设计意图。页面不是单个细节差，而是从布局、视觉、字体、色彩、组件到内容呈现都缺少统一的审美目标或设计取舍，像默认堆放、随机拼装、套壳生成或功能完成后未经视觉设计；如果只是某个维度有局部问题，应只触发对应维度，不触发此项
+- `content_design_mismatch`：视觉风格与内容/业务语境明显不匹配。页面的视觉风格、素材、动效、色彩或图形语言与网站主题、品牌性格、行业属性、目标用户或内容叙事明显错位，像套用了不相关的视觉概念，或为了炫技牺牲内容理解；普通风格保守、不够惊艳或缺少特色不触发
+- `award_style_surface_only`：获奖站式表层风格没有转化为真实审美质量。页面使用大标题、滚动叙事、暗色/高对比、实验动效、抽象 3D、大片图像、视差或强交互等 Awwwards 常见手法，但这些手法主要制造氛围或炫技，没有形成稳定品牌系统、内容理解、作品证明或跨页面完成度；普通现代视觉不触发，必须明确看到"获奖站手法"和"只停留在表层"同时存在
+
+**7. 多页面一致性（cross_page_consistency）**
+
+- `consistency_pc_mobile_different_model`：PC 端和 mobile 端采用了完全不同的信息组织模型，缺少统一设计思路；例如 PC 为完整多列分栏和清晰导航，mobile 退化成无规律长页堆叠，核心内容顺序和入口关系明显断裂。普通响应式重排不触发
+- `inner_page_quality_collapses`：内页或次级页面质量相对首页明显断崖。首页或主页面有明确的视觉设计投入，但进入关键内页、文章页、列表页、详情页、表单页或结果页后，设计语言、内容完成度或基础打磨明显下降，例如退化为无样式纯文本、默认组件堆砌、视觉密度/风格脱节、TODO/占位文字裸露、lorem ipsum 残留、核心内容区只有标题没有实体内容；轻微不一致不触发，必须达到"像另一个未打磨产品"的程度；单页应用判 `0`
+- `consistency_component_style_breaks`：不同页面的同类组件出现明显视觉差异。按钮形态、卡片投影、输入框风格、导航样式、标签、弹窗等在多个页面间缺少统一规则，看起来像不同人独立完成而未统一；只在访问到至少两个可比较页面后判断
+
+**8. 全局审美完成度（global_aesthetic_quality）**
+
+- `quality_global_cheap_feel`：整体呈现廉价或低完成度。页面不是单个局部问题，而是在视觉素材、字体、配色、组件、留白、细节打磨或响应式呈现上整体显得粗糙、默认、拼装、模板化、未精修或低成本。若至少两个不同的关键页面或操作状态出现严重且彼此独立的可见失控（例如关键表单标题被挤成逐字竖排，另一状态的主要操作图标与按钮尺寸大到压迫布局），使核心流程持续显得未精修，也判 `1`；其他页面配色或卡片样式统一不能抵消这些关键状态。evidence 逐一指出状态、视口、异常及其对整体完成度的影响。只有单处局部瑕疵、同一缺陷在同一处重复截图，或仅缺少品牌个性时判 `0`，只触发对应维度
+- `quality_inconsistent_finish_bar`：关键区域完成度明显掉档。对照两个已访问的主要区块：一个有完整的图形或组件，另一个承诺的核心图形/组件缺失、只剩图例或文字摘要，就判 `1`；evidence 指出两处对照。两处都完整、只有轻微风格差异时判 `0`；整页内页断崖另看 `inner_page_quality_collapses`
+
+**9. 正向视觉亮点（visual_strengths）**
+
+- `pos_has_high_quality_visual`：首屏有高质量视觉主体。首屏存在专业摄影、定制插画、定制 3D/视频、强构图排版或其他经过主动质量把控的视觉主体，能在第一屏建立清晰吸引力；通用素材库图、明确标为示意画面的通用照片、泛 AI 图、纯文字+图标+色块堆砌不算；若首页有高质量视觉但关键页面质量断崖，也判 `0`
+- `pos_typography_has_craft`：排版本身显著提升质感。只有实际渲染出可辨认的主动字形，并跨首页与关键区块形成稳定的标题、正文、数字节奏时判 `1`；evidence 指出可见字形和复用位置。仅引入英文字体、使用系统字体并调整字号字重，或只有普通清晰层级，判 `0`
+- `pos_color_palette_deliberate`：配色有主动且可解释的设计决策。必须能说明主色、辅助色、中性色和强调色各自承担的角色，并且颜色选择明确增强品牌气质、内容情绪、信息层级或交互状态；单纯色系统统一、黑白灰干净、常见高级感渐变、浅色 SaaS 风、暗色氛围或"看起来舒服"不够触发。与 `color_no_system` 互为反向但判断独立，有颜色系统不代表用得好
+- `pos_distinctive_brand_aesthetic`：具有鲜明且不可替换的品牌审美。页面在视觉风格、图形母题、字体气质、色彩策略、摄影/插画方向或交互表现上形成独特记忆点，明显区别于同类通用模板；必须能说出"独特在哪里"，只有精致、现代、高级或配色好不触发
+- `pos_ownable_brand_system`：形成可归属的品牌视觉系统。配色、字体、图像/插画、构图、动效或组件语言围绕同一个具体品牌/产品概念相互呼应，即使遮住 logo，也能从这些视觉线索看出它为什么属于这个产品/机构/作品，而不是通用高级模板；单纯同色系、logo、常见渐变、通用卡片和普通组件库不触发；evidence 需要写出这些视觉线索共同服务的具体概念
+- `pos_visual_concept_serves_content`：视觉概念直接服务内容理解。强视觉、摄影、插画、动效或实验交互必须承担明确的解释功能、导航功能、叙事功能、产品演示功能或记忆功能，能帮助用户理解产品、业务价值、内容结构、作品主题或关键操作；如果视觉只是氛围包装、炫技、装饰、通用高级感、品牌态度表达，或者无法说明它如何降低理解成本，不判为 1
+- `pos_premium_visual_finish`：整体视觉完成度达到高级商业/获奖站水准。首屏和关键页面在视觉素材、留白比例、细节打磨、组件质感、图文关系和响应式呈现上高度协调，整体呈现精修后的高级感；局部好看、单张图好看或普通现代风不触发
+- `pos_coherent_art_direction`：多页面或多屏有一致且可延展的艺术指导。视觉、字体、色彩、图形/动效语言、构图节奏和内容叙事在多张截图中明显属于同一套创意方向，并能在首页、内页、移动端或多个区块中持续服务同一主题；仅复用组件、同色系、统一导航、统一背景、类似卡片样式或普通品牌一致性不触发。单页应用也必须在多个区块或状态中看到连续艺术指导才触发
+- `pos_complete_brand_visual_system`：遮住名称后，首页与关键页面/状态都有至少三类相互独立、指向具体产品内容的设计线索，且其中一类把产品内容组织为可辨认的图形关系，判 `1`。可计入色彩、字体、内容图形、组件等不同类别；同一套圆角/边框/阴影不能拆成多类，只有通用 emoji 或配色统一也不够。内容图形关系不要求原创角色或独立绘制素材。evidence 列出三类线索、跨页面复用位置和对应的产品内容；不足则判 `0`
+- `pos_content_backed_visual_concept`：视觉概念有实质内容支撑。只有实际可查看的产品细节、可操作演示、案例或数据与视觉主张直接对应，才判 `1`。用于证明主张的关键数据或案例若标为“演示/示意/样例”，且没有其他真实内容支撑，判 `0`；说明采用或排除的内容。只有 slogan 和抽象视觉也判 `0`
+- `pos_award_grade_execution_across_views`：多视口和关键页面达到稳定高级完成度。PC、mobile、首页和至少一个关键内页/次级状态在视觉素材、排版、色彩、组件、空间节奏和响应式上都保持高级商业或获奖站级别的精修质量；只有首屏好看、单页截图好看、移动端或内页明显降级都不触发
+
+【suggestion 写法要求】
+
+- 每个维度都必须输出 `suggestions` 数组。
+- suggestion 必须是 coding agent 可以直接执行的修改动作，写清楚"把什么区域改成什么结构/视觉规则/组件样式"。
+- 如果该维度没有明显问题，输出 1 条简短建议，说明保持当前做法或继续统一某个既有规则。
+- 如果当前页面的视觉方向本身不成立，suggestion 应直接要求重构首屏布局、重建视觉层级、替换配色系统、统一组件语言或重做移动端框架。
+- 只描述你实际观察到的问题，不要输出泛泛的方向性建议。
+
+【输出 schema】
+
+```json
+{
+  "access_status": {
+    "status": "normal",
+    "is_evaluable": 1,
+    "evidence": "string"
+  },
+  "top_problem": "一句话描述整个应用最主要的审美短板；如果没有明显短板，写最需要继续打磨的方向",
+  "dimensions": {
+    "layout_hierarchy": {
+      "checks": {
+        "layout_no_focal_point": {"evidence": "string", "exist": 0},
+        "layout_first_screen_core_content_missing": {"evidence": "string", "exist": 0},
+        "layout_information_overload": {"evidence": "string", "exist": 0},
+        "layout_viewport_adaptation_fails": {"evidence": "string", "exist": 0}
+      },
+      "suggestions": ["string"]
+    },
+    "content_quality": {
+      "checks": {
+        "density_content_void": {"evidence": "string", "exist": 0},
+        "density_core_message_unclear": {"evidence": "string", "exist": 0},
+        "density_key_content_inaccessible": {"evidence": "string", "exist": 0},
+        "density_substance_too_thin": {"evidence": "string", "exist": 0},
+        "density_value_proof_missing": {"evidence": "string", "exist": 0}
+      },
+      "suggestions": ["string"]
+    },
+    "color_quality": {
+      "checks": {
+        "color_no_system": {"evidence": "string", "exist": 0},
+        "color_dirty_or_chaotic": {"evidence": "string", "exist": 0},
+        "color_context_mismatch": {"evidence": "string", "exist": 0},
+        "color_contrast_readability_fails": {"evidence": "string", "exist": 0}
+      },
+      "suggestions": ["string"]
+    },
+    "typography_craft": {
+      "checks": {
+        "typo_hierarchy_flat": {"evidence": "string", "exist": 0},
+        "typo_decision_info_not_emphasized": {"evidence": "string", "exist": 0},
+        "typo_typeface_quality_poor": {"evidence": "string", "exist": 0},
+        "typo_paragraph_composition_poor": {"evidence": "string", "exist": 0}
+      },
+      "suggestions": ["string"]
+    },
+    "craftsmanship_finish": {
+      "checks": {
+        "craft_broken_or_placeholder_assets": {"evidence": "string", "exist": 0},
+        "craft_spacing_alignment_sloppy": {"evidence": "string", "exist": 0},
+        "craft_component_style_inconsistent": {"evidence": "string", "exist": 0},
+        "craft_visual_detail_overdone_or_cheap": {"evidence": "string", "exist": 0},
+        "craft_media_quality_poor": {"evidence": "string", "exist": 0}
+      },
+      "suggestions": ["string"]
+    },
+    "expressive_aesthetics": {
+      "checks": {
+        "express_generic_template_pattern": {"evidence": "string", "exist": 0},
+        "express_polished_template_without_identity": {"evidence": "string", "exist": 0},
+        "express_visual_semantics_weak": {"evidence": "string", "exist": 0},
+        "express_visual_style_not_earned_by_content": {"evidence": "string", "exist": 0},
+        "express_brand_system_absent": {"evidence": "string", "exist": 0},
+        "brand_system_superficial": {"evidence": "string", "exist": 0},
+        "express_no_design_intent": {"evidence": "string", "exist": 0},
+        "content_design_mismatch": {"evidence": "string", "exist": 0},
+        "award_style_surface_only": {"evidence": "string", "exist": 0}
+      },
+      "suggestions": ["string"]
+    },
+    "cross_page_consistency": {
+      "checks": {
+        "consistency_pc_mobile_different_model": {"evidence": "string", "exist": 0},
+        "inner_page_quality_collapses": {"evidence": "string", "exist": 0},
+        "consistency_component_style_breaks": {"evidence": "string", "exist": 0}
+      },
+      "suggestions": ["string"]
+    },
+    "global_aesthetic_quality": {
+      "checks": {
+        "quality_global_cheap_feel": {"evidence": "string", "exist": 0},
+        "quality_inconsistent_finish_bar": {"evidence": "string", "exist": 0}
+      },
+      "suggestions": ["string"]
+    },
+    "visual_strengths": {
+      "checks": {
+        "pos_has_high_quality_visual": {"evidence": "string", "exist": 0},
+        "pos_typography_has_craft": {"evidence": "string", "exist": 0},
+        "pos_color_palette_deliberate": {"evidence": "string", "exist": 0},
+        "pos_distinctive_brand_aesthetic": {"evidence": "string", "exist": 0},
+        "pos_ownable_brand_system": {"evidence": "string", "exist": 0},
+        "pos_visual_concept_serves_content": {"evidence": "string", "exist": 0},
+        "pos_premium_visual_finish": {"evidence": "string", "exist": 0},
+        "pos_coherent_art_direction": {"evidence": "string", "exist": 0},
+        "pos_complete_brand_visual_system": {"evidence": "string", "exist": 0},
+        "pos_content_backed_visual_concept": {"evidence": "string", "exist": 0},
+        "pos_award_grade_execution_across_views": {"evidence": "string", "exist": 0}
+      },
+      "suggestions": ["string"]
+    }
+  }
+}
+```
+
+再次强调：
+- 只能输出 JSON
+- 不能输出 markdown
+- 不能输出多余说明
+- `access_status.status` 只允许是 `normal`、`partial_failure` 或 `unavailable_blank`
+- `access_status.is_evaluable` 只允许是 0 或 1
+- 每个 check 项必须是对象，且只允许包含 `evidence` 和 `exist`，字段顺序必须先 `evidence` 后 `exist`
+- `exist` 只允许是 0 或 1：负向项表示问题是否存在，正向项表示优点是否存在

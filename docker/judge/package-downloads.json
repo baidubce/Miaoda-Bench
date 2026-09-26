@@ -1,0 +1,912 @@
+[
+  {
+    "filename": "at-spi2-common_2.46.0-5_all.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/a/at-spi2-core/at-spi2-common_2.46.0-5_all.deb",
+    "sha256": "441bc1c6cefdc01f519310abf55823deb868898480dee09a05aa44e8c83cabc2"
+  },
+  {
+    "filename": "bash_5.2.15-2+b13_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/b/bash/bash_5.2.15-2+b13_amd64.deb",
+    "sha256": "82130bb6a560cd2a7234d8018baf73f188f5dd56413d5aa0accc987b2197a6a1"
+  },
+  {
+    "filename": "binutils_2.40-2_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/b/binutils/binutils_2.40-2_amd64.deb",
+    "sha256": "83c3e20b53e1fbd84d764c3ba27d26a0376e361ae5d7fb37120196934dd87424"
+  },
+  {
+    "filename": "binutils-common_2.40-2_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/b/binutils/binutils-common_2.40-2_amd64.deb",
+    "sha256": "ab314134f43a0891a48f69a9bc33d825da748fa5e0ba2bebb7a5c491b026f1a0"
+  },
+  {
+    "filename": "binutils-x86-64-linux-gnu_2.40-2_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/b/binutils/binutils-x86-64-linux-gnu_2.40-2_amd64.deb",
+    "sha256": "2d7ea8a570d768224d7f2424abbe6f373d2154865a1fa7f56c80d43ecf492521"
+  },
+  {
+    "filename": "ca-certificates_20250419~deb12u1_all.deb",
+    "url": "https://snapshot.debian.org/file/85be8fcf3d5e2c7a62329c40f4d35762f186a8ab",
+    "sha256": "62b08a77d985d4253894b1f69aebda5925034ca4e294add364167fad8cb64a44"
+  },
+  {
+    "filename": "cpp_12.2.0-3_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/g/gcc-defaults/cpp_12.2.0-3_amd64.deb",
+    "sha256": "a63db920f7aa1857a57beab185423deffb6111fa09437a99bbb4ef724fb7ba78"
+  },
+  {
+    "filename": "cpp-12_12.2.0-14+deb12u1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/g/gcc-12/cpp-12_12.2.0-14+deb12u1_amd64.deb",
+    "sha256": "fedbb98e877adde83c983c6071537ea25ac52b277ac6e4637d85025949ca1454"
+  },
+  {
+    "filename": "fontconfig_2.14.1-4_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/f/fontconfig/fontconfig_2.14.1-4_amd64.deb",
+    "sha256": "010e57c24a983eecc39aab8a84219a716c10901e03bacd1927331388656f890f"
+  },
+  {
+    "filename": "fontconfig-config_2.14.1-4_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/f/fontconfig/fontconfig-config_2.14.1-4_amd64.deb",
+    "sha256": "281c66e46b95f045a0282a6c7a03b33de0e9a08d016897a759aaf4a04adfddbe"
+  },
+  {
+    "filename": "fonts-dejavu-core_2.37-6_all.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/f/fonts-dejavu/fonts-dejavu-core_2.37-6_all.deb",
+    "sha256": "8892669e51aab4dc56682c8e39d8ddb7d70fad83c369344e1e240bf3ca22bb76"
+  },
+  {
+    "filename": "fonts-freefont-ttf_20120503-10_all.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/f/fonts-freefont/fonts-freefont-ttf_20120503-10_all.deb",
+    "sha256": "4ca1c21ebc479198a3a5879d236c8317d6f7b2f1c403f7890e24c02eead05615"
+  },
+  {
+    "filename": "fonts-ipafont-gothic_00303-23_all.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/f/fonts-ipafont/fonts-ipafont-gothic_00303-23_all.deb",
+    "sha256": "5f8e0270654fec6577fffa96015067352440065c0b49bbc8b076745a6b4bf3d3"
+  },
+  {
+    "filename": "fonts-liberation_1.07.4-11_all.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/f/fonts-liberation/fonts-liberation_1.07.4-11_all.deb",
+    "sha256": "efd381517f958b01969343634ffcbdd60056be7779af84c6f53a005090430204"
+  },
+  {
+    "filename": "fonts-noto-color-emoji_2.042-0+deb12u1_all.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/f/fonts-noto-color-emoji/fonts-noto-color-emoji_2.042-0+deb12u1_all.deb",
+    "sha256": "a5ab0f69c7938423862320d9aca5dd187b3fd879d6a9a57dd52e17c3fa8d2751"
+  },
+  {
+    "filename": "fonts-tlwg-loma-otf_0.7.3-1_all.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/f/fonts-tlwg/fonts-tlwg-loma-otf_0.7.3-1_all.deb",
+    "sha256": "a775452dfa77de3176bbb2b06f1fa61d5a95177a74a460a768ae82940e9407fc"
+  },
+  {
+    "filename": "fonts-unifont_15.0.01-2_all.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/u/unifont/fonts-unifont_15.0.01-2_all.deb",
+    "sha256": "cd46245f1b228d1277ed2b453ce893fde1cf4bf4ec317e82b0079395bdc9c2b5"
+  },
+  {
+    "filename": "fonts-wqy-microhei_0.2.0-beta-3.1_all.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/f/fonts-wqy-microhei/fonts-wqy-microhei_0.2.0-beta-3.1_all.deb",
+    "sha256": "239163df984eea5c9da3b551aee374936222cdbd67f1a1be3cdcf3d76143ad66"
+  },
+  {
+    "filename": "fonts-wqy-zenhei_0.9.45-8_all.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/f/fonts-wqy-zenhei/fonts-wqy-zenhei_0.9.45-8_all.deb",
+    "sha256": "cfed2c29164ff2f133e40ed2046610b172b8618d174840936ac4ec9b6fd668e7"
+  },
+  {
+    "filename": "g++_12.2.0-3_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/g/gcc-defaults/g++_12.2.0-3_amd64.deb",
+    "sha256": "26c451a660728cf7c15548a281e17eef2f36fab28499371e83fc2d3accb499d7"
+  },
+  {
+    "filename": "g++-12_12.2.0-14+deb12u1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/g/gcc-12/g++-12_12.2.0-14+deb12u1_amd64.deb",
+    "sha256": "68b182badae4ace7d472f1393c559d3532a95a2d70817498b10bb481d2627251"
+  },
+  {
+    "filename": "gcc_12.2.0-3_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/g/gcc-defaults/gcc_12.2.0-3_amd64.deb",
+    "sha256": "bb63b0fb2797e2a3a294dab8a02614930c557ec1f4ea96637c244b8b5f87e630"
+  },
+  {
+    "filename": "gcc-12_12.2.0-14+deb12u1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/g/gcc-12/gcc-12_12.2.0-14+deb12u1_amd64.deb",
+    "sha256": "b46f33cc2ec245e435e043807038cecf4b201ef004800e9dfc1455240360e49d"
+  },
+  {
+    "filename": "git_2.39.5-0+deb12u3_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/g/git/git_2.39.5-0+deb12u3_amd64.deb",
+    "sha256": "637a85ddd6247fab13bdd0592f2f39aff04ce4dbf0655d3ab553ac359a38ce6f"
+  },
+  {
+    "filename": "git-man_2.39.5-0+deb12u3_all.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/g/git/git-man_2.39.5-0+deb12u3_all.deb",
+    "sha256": "904dbd8dbc3db34c6780fb0abfe35816d4a90a490126ef0a055a77a0c5dcab82"
+  },
+  {
+    "filename": "google-chrome-stable_142.0.7444.59-1_amd64.deb",
+    "url": "https://repo4.debiancn.org/pool/main/g/google-chrome-stable/google-chrome-stable_142.0.7444.59-1_amd64.deb",
+    "sha256": "8fb597791232baac2fc161ad76ce20db490a33ec16923d11ecefe7c3a91db0fa"
+  },
+  {
+    "filename": "libasan8_12.2.0-14+deb12u1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/g/gcc-12/libasan8_12.2.0-14+deb12u1_amd64.deb",
+    "sha256": "e7ac5d797d7d438a130674a8e463530f06aa02ecf919ca054d75eaa2f7849ec7"
+  },
+  {
+    "filename": "libasound2_1.2.8-1+b1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/a/alsa-lib/libasound2_1.2.8-1+b1_amd64.deb",
+    "sha256": "44c77b076a7b11ae99712439022d822245b1994c435da564ebd320bb676faf4c"
+  },
+  {
+    "filename": "libasound2-data_1.2.8-1_all.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/a/alsa-lib/libasound2-data_1.2.8-1_all.deb",
+    "sha256": "fe0780d2d3674b2977e0acb0d48b448ad72ba1642564b7dc537f55e839984c2d"
+  },
+  {
+    "filename": "libatk-bridge2.0-0_2.46.0-5_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/a/at-spi2-core/libatk-bridge2.0-0_2.46.0-5_amd64.deb",
+    "sha256": "fbb07714fdd3fdee7b63fd8595053f4fa8021d8e350a5de6281c6ce7cd4f158f"
+  },
+  {
+    "filename": "libatk1.0-0_2.46.0-5_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/a/at-spi2-core/libatk1.0-0_2.46.0-5_amd64.deb",
+    "sha256": "909dd661e03760a9ba1529bfc772f259cec8431999ee38b7c5521186237cdd98"
+  },
+  {
+    "filename": "libatomic1_12.2.0-14+deb12u1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/g/gcc-12/libatomic1_12.2.0-14+deb12u1_amd64.deb",
+    "sha256": "fbd4e154a6b444229ea002cc209df099209c0adc09102e5fd21239a3d2b55e2d"
+  },
+  {
+    "filename": "libatspi2.0-0_2.46.0-5_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/a/at-spi2-core/libatspi2.0-0_2.46.0-5_amd64.deb",
+    "sha256": "1c0332f3b712a8e5ee56800bbcab83a8f92098874094f2b0bdfd6b7fd45e8b83"
+  },
+  {
+    "filename": "libavahi-client3_0.8-10+deb12u1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/a/avahi/libavahi-client3_0.8-10+deb12u1_amd64.deb",
+    "sha256": "a99d635f07a49cfbd24de151155c4f815a5adf867855e7ba13ecc3b25ffa52b9"
+  },
+  {
+    "filename": "libavahi-common-data_0.8-10+deb12u1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/a/avahi/libavahi-common-data_0.8-10+deb12u1_amd64.deb",
+    "sha256": "b21e33c3797c834e9a9ce0f1085e6d3f721db496d550505ab2f364d52097fe6f"
+  },
+  {
+    "filename": "libavahi-common3_0.8-10+deb12u1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/a/avahi/libavahi-common3_0.8-10+deb12u1_amd64.deb",
+    "sha256": "0c12791afe1be09d8362161244d7a51e82a67a55f3909f4c29ee3dd424c3a5f1"
+  },
+  {
+    "filename": "libbinutils_2.40-2_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/b/binutils/libbinutils_2.40-2_amd64.deb",
+    "sha256": "fcf55b99e5f8a78f3c8ce9b6957f1024f394cf20c196b100d308a57e43547710"
+  },
+  {
+    "filename": "libbrotli1_1.0.9-2+b6_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/b/brotli/libbrotli1_1.0.9-2+b6_amd64.deb",
+    "sha256": "563b4caec1aa5e876bd3355b36e7a38e1484baf5a293b48d1e8bd22db786e4d7"
+  },
+  {
+    "filename": "libbsd0_0.11.7-2_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libb/libbsd/libbsd0_0.11.7-2_amd64.deb",
+    "sha256": "bb31cc8b40f962a85b2cec970f7f79cc704a1ae4bad24257a822055404b2c60b"
+  },
+  {
+    "filename": "libc-bin_2.36-9+deb12u13_amd64.deb",
+    "url": "https://snapshot.debian.org/file/56b2b2ee550748fb49702044d518df18096de6a9",
+    "sha256": "3f7a7caf9a34875fb076f08d168430ad8c338c71b0b7e6c02d19e914d7bc4277"
+  },
+  {
+    "filename": "libc-dev-bin_2.36-9+deb12u13_amd64.deb",
+    "url": "https://snapshot.debian.org/file/38fddf50214a69c0950b49c170d87f6f32d81ffb",
+    "sha256": "7eff38f793edc47d006b65ca902eac63e5ab9f6d41b027e358870d9795207c9f"
+  },
+  {
+    "filename": "libc6_2.36-9+deb12u13_amd64.deb",
+    "url": "https://snapshot.debian.org/file/ca8cb1523b871f5a9f025bc0b39f54870e8b8c8d",
+    "sha256": "3d8072c73b017e907bbf44b7db870687888a991961d74f1ecbba6b9458f32a2c"
+  },
+  {
+    "filename": "libc6-dev_2.36-9+deb12u13_amd64.deb",
+    "url": "https://snapshot.debian.org/file/19265d0c0d0219c8813a6f63be5c2f86d69e0537",
+    "sha256": "1c07eaab8aeb1c8d18c14ff16e2e5ccc8135d51e0d8926cc1c50db5b98e4aa33"
+  },
+  {
+    "filename": "libcairo2_1.16.0-7_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/c/cairo/libcairo2_1.16.0-7_amd64.deb",
+    "sha256": "927fa059f8b5791d0cd744d4e3a8c57fa872ef849ce14434dc2222ac8a076a69"
+  },
+  {
+    "filename": "libcc1-0_12.2.0-14+deb12u1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/g/gcc-12/libcc1-0_12.2.0-14+deb12u1_amd64.deb",
+    "sha256": "4ee6009633003f47de98333ea7f7d8835ec563ae2ac4f30251dbfee04d75d46b"
+  },
+  {
+    "filename": "libcrypt-dev_4.4.33-2_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libx/libxcrypt/libcrypt-dev_4.4.33-2_amd64.deb",
+    "sha256": "81ccd29130f75a9e3adabc80e61921abff42f76761e1f792fa2d1bb69af7f52f"
+  },
+  {
+    "filename": "libctf-nobfd0_2.40-2_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/b/binutils/libctf-nobfd0_2.40-2_amd64.deb",
+    "sha256": "ef1dfcf22de41ea90ebd3d505447ccccd999e96b85aa777a1d7d981dc3b347aa"
+  },
+  {
+    "filename": "libctf0_2.40-2_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/b/binutils/libctf0_2.40-2_amd64.deb",
+    "sha256": "3fb7b6f326be3fae4a87a3d33b9269bd06c1e4346a24bd737f265067e3b7427f"
+  },
+  {
+    "filename": "libcups2_2.4.2-3+deb12u9_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian-security/pool/updates/main/c/cups/libcups2_2.4.2-3+deb12u9_amd64.deb",
+    "sha256": "8dbfd3b7cd81166a2d79bb7e3898b0203fec05c7e927f60e207122a1e36b95c8"
+  },
+  {
+    "filename": "libcurl3-gnutls_7.88.1-10+deb12u15_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/c/curl/libcurl3-gnutls_7.88.1-10+deb12u15_amd64.deb",
+    "sha256": "bf430ecf80f7808704e0187cddc582fd57fc98789ea356d4797651edad387ef3"
+  },
+  {
+    "filename": "libdatrie1_0.2.13-2+b1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libd/libdatrie/libdatrie1_0.2.13-2+b1_amd64.deb",
+    "sha256": "f021f193384929989b2dfd19f606a8cebe54b5f209fe387fc40683e810e01ebe"
+  },
+  {
+    "filename": "libdbus-1-3_1.14.10-1~deb12u1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/d/dbus/libdbus-1-3_1.14.10-1~deb12u1_amd64.deb",
+    "sha256": "18ee0ce5fab9f7b671e87da1e9fa18660e36e04a3402f24bdb8635e0ba1d35f6"
+  },
+  {
+    "filename": "libdrm-amdgpu1_2.4.114-1+b1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libd/libdrm/libdrm-amdgpu1_2.4.114-1+b1_amd64.deb",
+    "sha256": "b75a71e96f1faac0f131ac657e09efcbe8968eef62cc34b8abfcff2ff9f0cccd"
+  },
+  {
+    "filename": "libdrm-common_2.4.114-1_all.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libd/libdrm/libdrm-common_2.4.114-1_all.deb",
+    "sha256": "32f9664138b38b224383c6986457d5ad2ec8efd559b1a0ce7749405f7a451aad"
+  },
+  {
+    "filename": "libdrm-intel1_2.4.114-1+b1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libd/libdrm/libdrm-intel1_2.4.114-1+b1_amd64.deb",
+    "sha256": "b0e39318d14c07f4d85668b6da7f66a1341addf87a47d785c34d5a8b393f544c"
+  },
+  {
+    "filename": "libdrm-nouveau2_2.4.114-1+b1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libd/libdrm/libdrm-nouveau2_2.4.114-1+b1_amd64.deb",
+    "sha256": "ba59bb9ec6e1baf59fc4d4eb095a524e40d045af2413dad9d28df517005388b6"
+  },
+  {
+    "filename": "libdrm-radeon1_2.4.114-1+b1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libd/libdrm/libdrm-radeon1_2.4.114-1+b1_amd64.deb",
+    "sha256": "2da3a9233187f995ad5a3e6db3d37252ea7209f0ca9605484d03478ebcc15feb"
+  },
+  {
+    "filename": "libdrm2_2.4.114-1+b1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libd/libdrm/libdrm2_2.4.114-1+b1_amd64.deb",
+    "sha256": "be18fb670797ba32da9628cf3e8acd83160d8db8c8dd842501dd8e401c3b5371"
+  },
+  {
+    "filename": "libedit2_3.1-20221030-2_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libe/libedit/libedit2_3.1-20221030-2_amd64.deb",
+    "sha256": "1cf14abf2716d3279db12d0657a5737cf70074a1e71d3bdf73206625e3c89ce6"
+  },
+  {
+    "filename": "libelf1_0.188-2.1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/e/elfutils/libelf1_0.188-2.1_amd64.deb",
+    "sha256": "619add379c606b3ac6c1a175853b918e6939598a83d8ebadf3bdfd50d10b3c8c"
+  },
+  {
+    "filename": "liberror-perl_0.17029-2_all.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libe/liberror-perl/liberror-perl_0.17029-2_all.deb",
+    "sha256": "5a466348531b9c38c8e5ccb18c231f27a98b9fdab61b37ea22592553de5d2ced"
+  },
+  {
+    "filename": "libexpat1_2.5.0-1+deb12u3_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian-security/pool/updates/main/e/expat/libexpat1_2.5.0-1+deb12u3_amd64.deb",
+    "sha256": "04405c19b977d19c5e0fd7210e452b8044a065cb45a82012d45046738920ca75"
+  },
+  {
+    "filename": "libfontconfig1_2.14.1-4_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/f/fontconfig/libfontconfig1_2.14.1-4_amd64.deb",
+    "sha256": "16ee38d374e064f534116dc442b086ef26f9831f1c0af7e5fb4fe4512e700649"
+  },
+  {
+    "filename": "libfontenc1_1.1.4-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libf/libfontenc/libfontenc1_1.1.4-1_amd64.deb",
+    "sha256": "1d0aa6ea16a34a8de1ea170360c4cb699f3239aeddb292df2d2c4eb6e835de4b"
+  },
+  {
+    "filename": "libfreetype6_2.12.1+dfsg-5+deb12u4_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian-security/pool/updates/main/f/freetype/libfreetype6_2.12.1+dfsg-5+deb12u4_amd64.deb",
+    "sha256": "8043e479f73f29992d652e3f9dfe8b17f9780c7ea6330afe379ec5f9f188ac44"
+  },
+  {
+    "filename": "libfribidi0_1.0.8-2.1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/f/fribidi/libfribidi0_1.0.8-2.1_amd64.deb",
+    "sha256": "87fce56627aab7b2968501d370aa3ed6d1c792119efa765e71a690bdfe570e62"
+  },
+  {
+    "filename": "libgbm1_22.3.6-1+deb12u2_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/m/mesa/libgbm1_22.3.6-1+deb12u2_amd64.deb",
+    "sha256": "4323840f2b7b3e108990848529125d99c0956ae5a854c1e0568ed08c8faeaa2e"
+  },
+  {
+    "filename": "libgcc-12-dev_12.2.0-14+deb12u1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/g/gcc-12/libgcc-12-dev_12.2.0-14+deb12u1_amd64.deb",
+    "sha256": "d720259380a84f2ffc6fe516eff5cbe9c8a005138e8d6a5748747ba4b3404a82"
+  },
+  {
+    "filename": "libgdbm-compat4_1.23-3_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/g/gdbm/libgdbm-compat4_1.23-3_amd64.deb",
+    "sha256": "4af36a590b68d415a78d9238b932b6a4579f515ec8a8016597498acff5b515a4"
+  },
+  {
+    "filename": "libgdbm6_1.23-3_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/g/gdbm/libgdbm6_1.23-3_amd64.deb",
+    "sha256": "95fe4a1336532450e67bd067892f46eaa484139919ea8d067a9ffcbf5a4bf883"
+  },
+  {
+    "filename": "libgl1_1.6.0-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libg/libglvnd/libgl1_1.6.0-1_amd64.deb",
+    "sha256": "6f89b1702c48e9a2437bb3c1ffac8e1ab2d828fc28b3d14b2eecd4cc19b2c790"
+  },
+  {
+    "filename": "libgl1-mesa-dri_22.3.6-1+deb12u2_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/m/mesa/libgl1-mesa-dri_22.3.6-1+deb12u2_amd64.deb",
+    "sha256": "350e4263aaacd521f6f757951262b57c003930edaf0419508f2c5675317577fe"
+  },
+  {
+    "filename": "libglapi-mesa_22.3.6-1+deb12u2_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/m/mesa/libglapi-mesa_22.3.6-1+deb12u2_amd64.deb",
+    "sha256": "2db5b13a6b7f4042f9a417ad7fa4338b6c47528dc64d7f89cfd5e53d07d76bc4"
+  },
+  {
+    "filename": "libglib2.0-0_2.74.6-2+deb12u9_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/g/glib2.0/libglib2.0-0_2.74.6-2+deb12u9_amd64.deb",
+    "sha256": "7ff85197685d89e150e342b29a59aab1beee400050ba7da73de81cd999ffee5a"
+  },
+  {
+    "filename": "libglvnd0_1.6.0-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libg/libglvnd/libglvnd0_1.6.0-1_amd64.deb",
+    "sha256": "b6da5b153dd62d8b5e5fbe25242db1fc05c068707c365db49abda8c2427c75f8"
+  },
+  {
+    "filename": "libglx-mesa0_22.3.6-1+deb12u2_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/m/mesa/libglx-mesa0_22.3.6-1+deb12u2_amd64.deb",
+    "sha256": "88e7ffa61f1a0a86c30736ad7657ab4774c9b711bbaff76cef0bd32ffb85ec90"
+  },
+  {
+    "filename": "libglx0_1.6.0-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libg/libglvnd/libglx0_1.6.0-1_amd64.deb",
+    "sha256": "95f568df73dedf43ae66834a75502112e0d4f3ad7124f3dbfa790b739383b896"
+  },
+  {
+    "filename": "libgomp1_12.2.0-14+deb12u1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/g/gcc-12/libgomp1_12.2.0-14+deb12u1_amd64.deb",
+    "sha256": "48fec46bda7f5b1638b9e959889bfbc20491247d402d120bb152687eb48143d7"
+  },
+  {
+    "filename": "libgprofng0_2.40-2_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/b/binutils/libgprofng0_2.40-2_amd64.deb",
+    "sha256": "a3c4092d84f19d13caf90f3c96eec53db8819f0e3a5247434944d71ed75fa53d"
+  },
+  {
+    "filename": "libgraphite2-3_1.3.14-1+deb12u1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/g/graphite2/libgraphite2-3_1.3.14-1+deb12u1_amd64.deb",
+    "sha256": "c19a7f6ba9298db7eef041ae27b08985f2c02009e418063f8bccdb5bc5e858dc"
+  },
+  {
+    "filename": "libgssapi-krb5-2_1.20.1-2+deb12u5_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian-security/pool/updates/main/k/krb5/libgssapi-krb5-2_1.20.1-2+deb12u5_amd64.deb",
+    "sha256": "d8b87aea91b956b416c01a28c44ff6228315ae3b73de40acddac3dc5043607d2"
+  },
+  {
+    "filename": "libharfbuzz0b_6.0.0+dfsg-3_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/h/harfbuzz/libharfbuzz0b_6.0.0+dfsg-3_amd64.deb",
+    "sha256": "bfce132b7ee67b9c2d2166075b1936a25c8cc6866b6a049f99b8e94baa916e71"
+  },
+  {
+    "filename": "libice6_1.0.10-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libi/libice/libice6_1.0.10-1_amd64.deb",
+    "sha256": "452796e565c9d42386bd59990000ae9c37d85e142e00ee2b14df0787e2bbf970"
+  },
+  {
+    "filename": "libicu72_72.1-3+deb12u1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian-security/pool/updates/main/i/icu/libicu72_72.1-3+deb12u1_amd64.deb",
+    "sha256": "f7f6f99c6d7b025914df2447fc93e11d22c44c0c8bdd8b6f36691c9e7ddcef88"
+  },
+  {
+    "filename": "libisl23_0.25-1.1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/i/isl/libisl23_0.25-1.1_amd64.deb",
+    "sha256": "ebff0b2f8b220c74224197523019366e97ee4770d464bebc48e4865114e4da0e"
+  },
+  {
+    "filename": "libitm1_12.2.0-14+deb12u1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/g/gcc-12/libitm1_12.2.0-14+deb12u1_amd64.deb",
+    "sha256": "0ed5b35dfd1346cccbf065408ec789db6c44c1d0a16ae84533411dea09632979"
+  },
+  {
+    "filename": "libjansson4_2.14-2_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/j/jansson/libjansson4_2.14-2_amd64.deb",
+    "sha256": "3fc9742f9f1a37bcb9931df6074b4d1483419ef832ad5349f47323e75fc27864"
+  },
+  {
+    "filename": "libk5crypto3_1.20.1-2+deb12u5_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian-security/pool/updates/main/k/krb5/libk5crypto3_1.20.1-2+deb12u5_amd64.deb",
+    "sha256": "7b6e47d15c5c9cdcd456137533d8308aeba608a54cec73b28bd59bfc4b54cf06"
+  },
+  {
+    "filename": "libkeyutils1_1.6.3-2_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/k/keyutils/libkeyutils1_1.6.3-2_amd64.deb",
+    "sha256": "cfac89e6a7a54ff3c6a4f843310e25efeddaa771baeae470bd98bd588c373563"
+  },
+  {
+    "filename": "libkrb5-3_1.20.1-2+deb12u5_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian-security/pool/updates/main/k/krb5/libkrb5-3_1.20.1-2+deb12u5_amd64.deb",
+    "sha256": "c90801be09701af221b54dd502a59cb378b7284ff31e480738baca317d2f7653"
+  },
+  {
+    "filename": "libkrb5support0_1.20.1-2+deb12u5_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian-security/pool/updates/main/k/krb5/libkrb5support0_1.20.1-2+deb12u5_amd64.deb",
+    "sha256": "8b9c05f2d8d461a10d657b118f572af5bf8fd6c8f93dcef81e852c5ab0f428ab"
+  },
+  {
+    "filename": "libldap-2.5-0_2.5.13+dfsg-5_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/o/openldap/libldap-2.5-0_2.5.13+dfsg-5_amd64.deb",
+    "sha256": "4b6c30f6554149c594628d945edc6003f0eea8d0cc1341638c0e71375db147ed"
+  },
+  {
+    "filename": "libllvm15_15.0.6-4+b1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/l/llvm-toolchain-15/libllvm15_15.0.6-4+b1_amd64.deb",
+    "sha256": "9f0751109ba89e65b1313a4f3e34a29977a0db6fa30ed475e2c6bd555fa9e866"
+  },
+  {
+    "filename": "liblsan0_12.2.0-14+deb12u1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/g/gcc-12/liblsan0_12.2.0-14+deb12u1_amd64.deb",
+    "sha256": "d234ab339c0ba31a4fb44e2334cf5a8d15b87f2c2f9e74fadfaa877f92dcf22a"
+  },
+  {
+    "filename": "libmpc3_1.3.1-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/m/mpclib3/libmpc3_1.3.1-1_amd64.deb",
+    "sha256": "d7f79544790e44f9b0c8cb9034a18c58d37f8702a15f32539050718679e52f80"
+  },
+  {
+    "filename": "libmpfr6_4.2.0-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/m/mpfr4/libmpfr6_4.2.0-1_amd64.deb",
+    "sha256": "37b7a2b4e78890b6a074777f27b96c84f58e81558ba08410c2b6c0ca4a4ad77b"
+  },
+  {
+    "filename": "libncursesw6_6.4-4_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/n/ncurses/libncursesw6_6.4-4_amd64.deb",
+    "sha256": "98fa7a53dc565a38b65fb70422ad08001bf5361d8fbc74255280c329996a6bec"
+  },
+  {
+    "filename": "libnghttp2-14_1.52.0-1+deb12u3_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian-security/pool/updates/main/n/nghttp2/libnghttp2-14_1.52.0-1+deb12u3_amd64.deb",
+    "sha256": "5a5736cee57e51c1baed869979e6ecdbc6495e939e33203d6cfe3b6e5a149e3f"
+  },
+  {
+    "filename": "libnsl-dev_1.3.0-2_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libn/libnsl/libnsl-dev_1.3.0-2_amd64.deb",
+    "sha256": "bb81a188c119cd7fdebae723cbc95887b6c549b2fe4fb7e268a9c8846444da99"
+  },
+  {
+    "filename": "libnsl2_1.3.0-2_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libn/libnsl/libnsl2_1.3.0-2_amd64.deb",
+    "sha256": "c0d83437fdb016cb289436f49f28a36be44b3e8f1f2498c7e3a095f709c0d6f8"
+  },
+  {
+    "filename": "libnspr4_4.35-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/n/nspr/libnspr4_4.35-1_amd64.deb",
+    "sha256": "6cca09767e94e4b5d2888ef31ad797bd3e7cec27fbbe98b49b10d4884746ce77"
+  },
+  {
+    "filename": "libnss3_3.87.1-1+deb12u1_amd64.deb",
+    "url": "https://snapshot.debian.org/file/ac7c1eb7607a40771ef69b5d7edd4fefbb330364",
+    "sha256": "be5698147b2f79ad5ff18bb0d06c24640f2e6f554a2668960e88806a8577cc3e"
+  },
+  {
+    "filename": "libpango-1.0-0_1.50.12+ds-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/p/pango1.0/libpango-1.0-0_1.50.12+ds-1_amd64.deb",
+    "sha256": "851720de07441ae6bb6a7f51fc0f2edb4db7aa6f25b5bf1bf7b72dcab8947b7f"
+  },
+  {
+    "filename": "libpciaccess0_0.17-2_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libp/libpciaccess/libpciaccess0_0.17-2_amd64.deb",
+    "sha256": "4025f3608cf431c163efb94fdc553e7b93e16b8f0d741ea87762e19025ffc80e"
+  },
+  {
+    "filename": "libperl5.36_5.36.0-7+deb12u3_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/p/perl/libperl5.36_5.36.0-7+deb12u3_amd64.deb",
+    "sha256": "591903643119c7e1735011369287976eccab1d79b1d2f210760e2138d0a3aa46"
+  },
+  {
+    "filename": "libpixman-1-0_0.42.2-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/p/pixman/libpixman-1-0_0.42.2-1_amd64.deb",
+    "sha256": "9ed75ef81b6b1eba9e1357f8b0ce01d31112b0e07b2b685bee2cf627a8932892"
+  },
+  {
+    "filename": "libpng16-16_1.6.39-2+deb12u5_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian-security/pool/updates/main/libp/libpng1.6/libpng16-16_1.6.39-2+deb12u5_amd64.deb",
+    "sha256": "a56d64bfaa9da12aafb83347909e62e6fd5fd251e6b34c194065911a30359978"
+  },
+  {
+    "filename": "libproc2-0_4.0.2-3_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/p/procps/libproc2-0_4.0.2-3_amd64.deb",
+    "sha256": "e82ba5d01929eafb8b9954606a3c38b0332a987c2b3432388b4ee7365e54deae"
+  },
+  {
+    "filename": "libpsl5_0.21.2-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libp/libpsl/libpsl5_0.21.2-1_amd64.deb",
+    "sha256": "4f0d35610204e4e754b057748719744114621f2f6f4202d846c314860a981afb"
+  },
+  {
+    "filename": "libquadmath0_12.2.0-14+deb12u1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/g/gcc-12/libquadmath0_12.2.0-14+deb12u1_amd64.deb",
+    "sha256": "3f0c9a4c730da2fdab001cae596625438598fd2996d29d888feeb4c1cdc9011f"
+  },
+  {
+    "filename": "libreadline8_8.2-1.3_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/r/readline/libreadline8_8.2-1.3_amd64.deb",
+    "sha256": "e02ebbd3701cf468dbf98d6d917fbe0325e881f07fe8b316150c8d2a64486e66"
+  },
+  {
+    "filename": "librtmp1_2.4+20151223.gitfa8646d.1-2+b2_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/r/rtmpdump/librtmp1_2.4+20151223.gitfa8646d.1-2+b2_amd64.deb",
+    "sha256": "e1f69020dc2c466e421ec6a58406b643be8b5c382abf0f8989011c1d3df91c87"
+  },
+  {
+    "filename": "libsasl2-2_2.1.28+dfsg-10_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/c/cyrus-sasl2/libsasl2-2_2.1.28+dfsg-10_amd64.deb",
+    "sha256": "11ee190ad39f8d7af441d2c8347388b9449434c73acc67b4b372445ac4152efa"
+  },
+  {
+    "filename": "libsasl2-modules-db_2.1.28+dfsg-10_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/c/cyrus-sasl2/libsasl2-modules-db_2.1.28+dfsg-10_amd64.deb",
+    "sha256": "3ac4fd6cbe3b3b06e68d24b931bf3eb9385b42f15604a37ed25310e948ca0ee6"
+  },
+  {
+    "filename": "libsensors-config_3.6.0-7.1_all.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/l/lm-sensors/libsensors-config_3.6.0-7.1_all.deb",
+    "sha256": "7f3c9fbd822858a9e30335e4a7f66c9468962eb26cd375b93bc8b789660bf02f"
+  },
+  {
+    "filename": "libsensors5_3.6.0-7.1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/l/lm-sensors/libsensors5_3.6.0-7.1_amd64.deb",
+    "sha256": "b7eb91dce728fbb9203aec8b22637303b29821c3384e5f78a8ff348b4e44efe3"
+  },
+  {
+    "filename": "libsm6_1.2.3-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libs/libsm/libsm6_1.2.3-1_amd64.deb",
+    "sha256": "22a420890489023346f30fecef14ea900a0788e7bf959ef826aabb83944fccfb"
+  },
+  {
+    "filename": "libsqlite3-0_3.40.1-2+deb12u2_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/s/sqlite3/libsqlite3-0_3.40.1-2+deb12u2_amd64.deb",
+    "sha256": "a8d78b40e9b4e422224aeebfe0e4dfc243f6acf3532490b0c05480d4283d41e2"
+  },
+  {
+    "filename": "libssh2-1_1.10.0-3+b1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libs/libssh2/libssh2-1_1.10.0-3+b1_amd64.deb",
+    "sha256": "d20a3ee34fa84ad8bd381e8be6e9c2c2ea32347cff5e1169c10e978d43f54f24"
+  },
+  {
+    "filename": "libssl3_3.0.20-1~deb12u2_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian-security/pool/updates/main/o/openssl/libssl3_3.0.20-1~deb12u2_amd64.deb",
+    "sha256": "89be24b41bff568ee6e7caf5680a3d808e80315ed92e407056ce0fa7a5bda025"
+  },
+  {
+    "filename": "libstdc++-12-dev_12.2.0-14+deb12u1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/g/gcc-12/libstdc++-12-dev_12.2.0-14+deb12u1_amd64.deb",
+    "sha256": "d28def6c23630432b57cb38a4c2fd67a79d4e0484027386ca6e8d6005c3d7a73"
+  },
+  {
+    "filename": "libthai-data_0.1.29-1_all.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libt/libthai/libthai-data_0.1.29-1_all.deb",
+    "sha256": "eed65a75269411e47d7b393d82bc30471da5c499e9f311abbfd8c54ca1a42d9e"
+  },
+  {
+    "filename": "libthai0_0.1.29-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libt/libthai/libthai0_0.1.29-1_amd64.deb",
+    "sha256": "37cd66bef851ea0e4af807797ba3ad14d43226f7c4954c1d0a19478e11815bae"
+  },
+  {
+    "filename": "libtirpc-common_1.3.3+ds-1_all.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libt/libtirpc/libtirpc-common_1.3.3+ds-1_all.deb",
+    "sha256": "3e3ef129b4bf61513144236e15e1b4ec57fa5ae3dc8a72137abdbefb7a63af85"
+  },
+  {
+    "filename": "libtirpc-dev_1.3.3+ds-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libt/libtirpc/libtirpc-dev_1.3.3+ds-1_amd64.deb",
+    "sha256": "03326473eed54ffa27efae19aa5d6aeb402930968f869f318445513093691d55"
+  },
+  {
+    "filename": "libtirpc3_1.3.3+ds-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libt/libtirpc/libtirpc3_1.3.3+ds-1_amd64.deb",
+    "sha256": "2a46d5a5e9486da11ffeff5740931740d6deae4f92cd6098df060dc5dff1e1c7"
+  },
+  {
+    "filename": "libtsan2_12.2.0-14+deb12u1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/g/gcc-12/libtsan2_12.2.0-14+deb12u1_amd64.deb",
+    "sha256": "06906663d644a75a1a836382ecd80b61461129c06f02935ce408b25809f6c958"
+  },
+  {
+    "filename": "libubsan1_12.2.0-14+deb12u1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/g/gcc-12/libubsan1_12.2.0-14+deb12u1_amd64.deb",
+    "sha256": "744f52adf00ffd45d44806b1c7e802a36bd27e479c9bc8457128fde357faa530"
+  },
+  {
+    "filename": "libunwind8_1.6.2-3_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libu/libunwind/libunwind8_1.6.2-3_amd64.deb",
+    "sha256": "7b297868682836e4c87be349f17e4a56bc287586e3576503e84a5cb5485ce925"
+  },
+  {
+    "filename": "libwayland-server0_1.21.0-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/w/wayland/libwayland-server0_1.21.0-1_amd64.deb",
+    "sha256": "df0396221d7b794496a687ec61fae82b6465648bc0ab6501ba0a5ed7f56eb8d6"
+  },
+  {
+    "filename": "libx11-6_1.8.4-2+deb12u2_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian-security/pool/updates/main/libx/libx11/libx11-6_1.8.4-2+deb12u2_amd64.deb",
+    "sha256": "d88c973e79fd9b65838d77624142952757e47a6eb1a58602acf0911cf35989f4"
+  },
+  {
+    "filename": "libx11-data_1.8.4-2+deb12u2_all.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian-security/pool/updates/main/libx/libx11/libx11-data_1.8.4-2+deb12u2_all.deb",
+    "sha256": "987a848aeb1c358e4186368871b0526f10bb14c6b53214ab3bf8b69abb830191"
+  },
+  {
+    "filename": "libx11-xcb1_1.8.4-2+deb12u2_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian-security/pool/updates/main/libx/libx11/libx11-xcb1_1.8.4-2+deb12u2_amd64.deb",
+    "sha256": "f5da45e1d881a793250a96613f28c471a248877f1a0f18a5c90e2a620a76c898"
+  },
+  {
+    "filename": "libxau6_1.0.9-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libx/libxau/libxau6_1.0.9-1_amd64.deb",
+    "sha256": "679db1c4579ec7c61079adeaae8528adeb2e4bf5465baa6c56233b995d714750"
+  },
+  {
+    "filename": "libxaw7_1.0.14-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libx/libxaw/libxaw7_1.0.14-1_amd64.deb",
+    "sha256": "b208ae00c4ce66f0ef59a23ddaf9f9a84127c412e9f10a3817e34a095be6b72a"
+  },
+  {
+    "filename": "libxcb-dri2-0_1.15-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libx/libxcb/libxcb-dri2-0_1.15-1_amd64.deb",
+    "sha256": "ef4959aa9e09a0d38d1de432e747585129d5d2dc1d84c8b6b3d2ffc3708b5805"
+  },
+  {
+    "filename": "libxcb-dri3-0_1.15-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libx/libxcb/libxcb-dri3-0_1.15-1_amd64.deb",
+    "sha256": "02699b144b9467de8636d27a76984b8f4e7b66e2d25d96df2b9677be86ee9a29"
+  },
+  {
+    "filename": "libxcb-glx0_1.15-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libx/libxcb/libxcb-glx0_1.15-1_amd64.deb",
+    "sha256": "1bce55fc292d93fa5f7fa50f84cef99ec29be70d0ffe98e86b8008e59f4a34fa"
+  },
+  {
+    "filename": "libxcb-present0_1.15-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libx/libxcb/libxcb-present0_1.15-1_amd64.deb",
+    "sha256": "89383e627a4d17b9390d609b2459481bfd2029566367b43068586769e418b6e5"
+  },
+  {
+    "filename": "libxcb-randr0_1.15-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libx/libxcb/libxcb-randr0_1.15-1_amd64.deb",
+    "sha256": "f86e3d8ff8622871008833e9d064919b7a6237399c903c59fc330ff00f199ff5"
+  },
+  {
+    "filename": "libxcb-render0_1.15-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libx/libxcb/libxcb-render0_1.15-1_amd64.deb",
+    "sha256": "29c32cc76be9393f409378be79a0f534b9f07dea06ae52fa80a7f27e298de239"
+  },
+  {
+    "filename": "libxcb-shm0_1.15-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libx/libxcb/libxcb-shm0_1.15-1_amd64.deb",
+    "sha256": "c1afcef29dc78b95c475159b181b28b1dedaf1d5aa06efd2fa6d90c73bfbe0e5"
+  },
+  {
+    "filename": "libxcb-sync1_1.15-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libx/libxcb/libxcb-sync1_1.15-1_amd64.deb",
+    "sha256": "3366ce715220d38dd0148b78a8e738137bade25ef7eec0698850c6f66800844f"
+  },
+  {
+    "filename": "libxcb-xfixes0_1.15-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libx/libxcb/libxcb-xfixes0_1.15-1_amd64.deb",
+    "sha256": "d744a7ebad2cbcf301c96cd6a1ab3ee856e436fc7be5cff5b7c28ac2ac181a64"
+  },
+  {
+    "filename": "libxcb1_1.15-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libx/libxcb/libxcb1_1.15-1_amd64.deb",
+    "sha256": "fdc61332a3892168f3cc9cfa1fe9cf11a91dc3e0acacbc47cbc50ebaa234cc71"
+  },
+  {
+    "filename": "libxcomposite1_0.4.5-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libx/libxcomposite/libxcomposite1_0.4.5-1_amd64.deb",
+    "sha256": "4c26ebf519d2ebc22fc1416dee45e12c4c4ef68aa9b2ed890356830df42b652a"
+  },
+  {
+    "filename": "libxdamage1_1.1.6-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libx/libxdamage/libxdamage1_1.1.6-1_amd64.deb",
+    "sha256": "fcdf7e4c29b307ba8711c864e1e646d76315a8f55121198143653e56592fa8a7"
+  },
+  {
+    "filename": "libxdmcp6_1.1.2-3_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libx/libxdmcp/libxdmcp6_1.1.2-3_amd64.deb",
+    "sha256": "ecb8536f5fb34543b55bb9dc5f5b14c9dbb4150a7bddb3f2287b7cab6e9d25ef"
+  },
+  {
+    "filename": "libxext6_1.3.4-1+b1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libx/libxext/libxext6_1.3.4-1+b1_amd64.deb",
+    "sha256": "504b7be9d7df4f6f4519e8dd4d6f9d03a9fb911a78530fa23a692fba3058cba6"
+  },
+  {
+    "filename": "libxfixes3_6.0.0-2_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libx/libxfixes/libxfixes3_6.0.0-2_amd64.deb",
+    "sha256": "1cd616396ff2ecae77e6e8b5b7695d414f0146de2d147837a2a02165f99e1a2c"
+  },
+  {
+    "filename": "libxfont2_2.0.6-1+deb12u1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian-security/pool/updates/main/libx/libxfont/libxfont2_2.0.6-1+deb12u1_amd64.deb",
+    "sha256": "96ca8e9e1d913dd9855f46f1f09d0e0aec964b70d428da9f032250fc7a400419"
+  },
+  {
+    "filename": "libxi6_1.8-1+b1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libx/libxi/libxi6_1.8-1+b1_amd64.deb",
+    "sha256": "6c2fb5f241b311788990122c6e693915867cd8ed9d6da2e3524aec7ed3cdb4c0"
+  },
+  {
+    "filename": "libxkbcommon0_1.5.0-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libx/libxkbcommon/libxkbcommon0_1.5.0-1_amd64.deb",
+    "sha256": "e3fe045b9a33a101de1c5a912a4a10928db055c3f68930f47eccbb44d7c7d54e"
+  },
+  {
+    "filename": "libxkbfile1_1.1.0-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libx/libxkbfile/libxkbfile1_1.1.0-1_amd64.deb",
+    "sha256": "7c58d9986f918b71568ad83dbb6f4ab22c185f243461d41acee920cc5e13d347"
+  },
+  {
+    "filename": "libxml2_2.9.14+dfsg-1.3~deb12u6_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libx/libxml2/libxml2_2.9.14+dfsg-1.3~deb12u6_amd64.deb",
+    "sha256": "4460e39dda10a815881374217cde08474747cfa018358cd8612c14b390eff53b"
+  },
+  {
+    "filename": "libxmu6_1.1.3-3_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libx/libxmu/libxmu6_1.1.3-3_amd64.deb",
+    "sha256": "821e1cdd50bb64cf7429802f709f5d063c71ba745f12b4c7fcbcf022403fb0b0"
+  },
+  {
+    "filename": "libxpm4_3.5.12-1.1+deb12u1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian-security/pool/updates/main/libx/libxpm/libxpm4_3.5.12-1.1+deb12u1_amd64.deb",
+    "sha256": "505400598dcda712380f2e4a73b09b015a3fedf78bd874f6429622c448e249f9"
+  },
+  {
+    "filename": "libxrandr2_1.5.2-2+b1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libx/libxrandr/libxrandr2_1.5.2-2+b1_amd64.deb",
+    "sha256": "e2e10b672085ddf1d294cd689ed21bde5899325fd13626c2614b7d7b2d49a808"
+  },
+  {
+    "filename": "libxrender1_0.9.10-1.1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libx/libxrender/libxrender1_0.9.10-1.1_amd64.deb",
+    "sha256": "b2a6d160578f359220101947c8d67059b44704a251e688de1d0b744fefedfd1a"
+  },
+  {
+    "filename": "libxshmfence1_1.3-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libx/libxshmfence/libxshmfence1_1.3-1_amd64.deb",
+    "sha256": "1a38142e40e3d32dc4f9a326bf5617363b7d9b4bb762fdcdd262f2192092024d"
+  },
+  {
+    "filename": "libxt6_1.2.1-1.1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libx/libxt/libxt6_1.2.1-1.1_amd64.deb",
+    "sha256": "f736fe003286af34935460662f52d32267703d6a1931580ca01641aedf00e8dd"
+  },
+  {
+    "filename": "libxxf86vm1_1.1.4-1+b2_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/libx/libxxf86vm/libxxf86vm1_1.1.4-1+b2_amd64.deb",
+    "sha256": "6f4ca916aaec26d7000fa7f58de3f71119309ab7590ce1f517abfe1825a676c7"
+  },
+  {
+    "filename": "libz3-4_4.8.12-3.1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/z/z3/libz3-4_4.8.12-3.1_amd64.deb",
+    "sha256": "6221ca25ad5abcfbe1965801029d85a88b4775320384b4b716de8fab7a4d2f7a"
+  },
+  {
+    "filename": "linux-libc-dev_6.1.180-1_amd64.deb",
+    "url": "https://snapshot.debian.org/file/0f194a0d2939c5c9cc3c6d8c264279b9e5b5262f",
+    "sha256": "61aa1f30bd97f21504b56ccf0e4d6eba7ba5ad8857f3c7fc8013a5d331bd5e52"
+  },
+  {
+    "filename": "make_4.3-4.1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/m/make-dfsg/make_4.3-4.1_amd64.deb",
+    "sha256": "a1a83af8cbd854af887b72ad196b1f4af58387815e21ced1000253a116a46e2a"
+  },
+  {
+    "filename": "openssl_3.0.20-1~deb12u2_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian-security/pool/updates/main/o/openssl/openssl_3.0.20-1~deb12u2_amd64.deb",
+    "sha256": "4d218561dc838de081de97f54584c4a29e77e26c7ed9fe3440d776d8e6071bf9"
+  },
+  {
+    "filename": "perl_5.36.0-7+deb12u3_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/p/perl/perl_5.36.0-7+deb12u3_amd64.deb",
+    "sha256": "afa50ec7d9b1a407cd0187dae033644ef13578d4f3792435e0c41b962ffec0c4"
+  },
+  {
+    "filename": "perl-modules-5.36_5.36.0-7+deb12u3_all.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/p/perl/perl-modules-5.36_5.36.0-7+deb12u3_all.deb",
+    "sha256": "3d237ccb1ea32727b6573d43c67d78337aa928a81148d36cef54b369a07c240a"
+  },
+  {
+    "filename": "procps_4.0.2-3_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/p/procps/procps_4.0.2-3_amd64.deb",
+    "sha256": "d9d0e75779cb79af869181f17b93c5c263a2b89cac6a0193c436160a4483ddc1"
+  },
+  {
+    "filename": "readline-common_8.2-1.3_all.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/r/readline/readline-common_8.2-1.3_all.deb",
+    "sha256": "69317523fe56429aa361545416ad339d138c1500e5a604856a80dd9074b4e35c"
+  },
+  {
+    "filename": "rpcsvc-proto_1.4.3-1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/r/rpcsvc-proto/rpcsvc-proto_1.4.3-1_amd64.deb",
+    "sha256": "32ac0692694f8a34cc90c895f4fc739680fb2ef0e2d4870a68833682bf1c81a3"
+  },
+  {
+    "filename": "sqlite3_3.40.1-2+deb12u2_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/s/sqlite3/sqlite3_3.40.1-2+deb12u2_amd64.deb",
+    "sha256": "58e59f7db8a88f87333c3f9896b98146fdf4dc33eda75a1f79d9100d1b819909"
+  },
+  {
+    "filename": "tini_0.19.0-1+b3_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/t/tini/tini_0.19.0-1+b3_amd64.deb",
+    "sha256": "7d1947665fa40e55f218fefad773dc6de66458d0b39eaa292cdcadfc7c996632"
+  },
+  {
+    "filename": "unzip_6.0-28+deb12u1_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian-security/pool/updates/main/u/unzip/unzip_6.0-28+deb12u1_amd64.deb",
+    "sha256": "1c27c879f4f7f056499c5393d422fd6c77ff6fbfa450c3f91f2f205ca788cc36"
+  },
+  {
+    "filename": "x11-common_7.7+23_all.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/x/xorg/x11-common_7.7+23_all.deb",
+    "sha256": "fc97c2f4495eb33a77501c7960928c0d2001e5c4b2aa438f1713e2082c23bacd"
+  },
+  {
+    "filename": "x11-xkb-utils_7.7+7_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/x/x11-xkb-utils/x11-xkb-utils_7.7+7_amd64.deb",
+    "sha256": "b25970e444fadf4717e5624bc2a2eecef785d09d731b571da8d43f5297b43b12"
+  },
+  {
+    "filename": "xfonts-encodings_1.0.4-2.2_all.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/x/xfonts-encodings/xfonts-encodings_1.0.4-2.2_all.deb",
+    "sha256": "56143f317d241b6dee0275aa1066df936a776810d3bb83fe58563965d9bbe3d3"
+  },
+  {
+    "filename": "xfonts-scalable_1.0.3-1.3_all.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/x/xfonts-scalable/xfonts-scalable_1.0.3-1.3_all.deb",
+    "sha256": "0371d7944a7c972c715efa1e7635b636320508f433777ed575e5281de61f20cf"
+  },
+  {
+    "filename": "xfonts-utils_7.7+6_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/x/xfonts-utils/xfonts-utils_7.7+6_amd64.deb",
+    "sha256": "20b290277caff5bae41298c4e171fb81c29560294f60f5eeb47ef50863efc0d7"
+  },
+  {
+    "filename": "xkb-data_2.35.1-1_all.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/x/xkeyboard-config/xkb-data_2.35.1-1_all.deb",
+    "sha256": "28a79c61b785f403da93af58c39aed13c022032935e3e54362c6707169cfe982"
+  },
+  {
+    "filename": "xserver-common_21.1.7-3+deb12u13_all.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian-security/pool/updates/main/x/xorg-server/xserver-common_21.1.7-3+deb12u13_all.deb",
+    "sha256": "90849288bd60f8dc013b16030323f509eab658f1861d9f61da8b9760dd790c8b"
+  },
+  {
+    "filename": "xvfb_21.1.7-3+deb12u13_amd64.deb",
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/debian-security/pool/updates/main/x/xorg-server/xvfb_21.1.7-3+deb12u13_amd64.deb",
+    "sha256": "975440b40f6d44cbc806134c624a22ef1cd9a4ba9f7ad2706faf9ae96185eac3"
+  }
+]
